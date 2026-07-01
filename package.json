@@ -1,0 +1,22 @@
+{
+  "name": "opencode-zai-tools",
+  "private": true,
+  "type": "module",
+  "main": "dist/plugin.js",
+  "description": "Native opencode plugin registering Z.AI tools (vision, web search, reader, GitHub repo exploration) — direct HTTP, no zai-cli subprocess.",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node scripts/run-tests.mjs",
+    "test:smoke": "tsx test/smoke.ts",
+    "test:smoke:all": "tsx test/smoke-all.ts"
+  },
+  "dependencies": {
+    "@opencode-ai/plugin": "^1.17.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
