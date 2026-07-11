@@ -1,10 +1,13 @@
 /**
  * ZaiHttpClient — REST POST client for the Z.AI v4 API.
  *
- * Used by the vision, search, and reader tools. Talks directly to:
- *   - {baseUrl}/chat/completions   (vision, glm-4.6v multimodal)
- *   - {BaseUrl}/web_search          (search-prime)
+ * Used by the vision and reader tools. Talks directly to:
+ *   - {BaseUrl}/chat/completions   (vision, glm-4.6v multimodal)
  *   - {BaseUrl}/reader              (web → markdown)
+ *
+ * (Web search formerly used {BaseUrl}/web_search here but now goes through the
+ * MCP `web_search_prime` tool — see search.ts — because the REST path bills
+ * against a separate, often-unprovisioned surface.)
  *
  * Mirrors the legacy `ZaiApiClient` in zai-cli/packages/zai-cli/src/lib/api-client.ts
  * but with env-configurable retry/backoff and proper AbortSignal plumbing

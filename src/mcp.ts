@@ -51,21 +51,31 @@ export interface McpCallOptions {
 }
 
 /**
- * Process-wide singleton so consecutive repo tool invocations reuse the
- * cached MCP session (avoiding the 3-RTT `initialize` + `initialized` +
- * `tools/call` handshake on every call). Reset on auth failure so a stale
- * session is recovered automatically.
+ * Process-wide registry so consecutive MCP tool invocations reuse the cached
+ * session per endpoint (avoiding the 3-RTT `initialize` + `initialized` +
+ * `tools/call` handshake on every call). Each endpoint (ZRead, web search)
+ * keeps its own session. Reset on auth failure so a stale session is
+ * recovered automatically.
  */
-let singletonClient: McpHttpClient | undefined
+const clients = new Map<string, McpHttpClient>()
 
-export function getMcpClient(): McpHttpClient {
-  if (!singletonClient) singletonClient = new McpHttpClient()
-  return singletonClient
+/**
+ * Return the cached singleton client for `endpoint` (default: the ZRead
+ * endpoint). Repo tools call this with no argument; the search tool passes
+ * the web_search_prime endpoint.
+ */
+export function getMcpClient(endpoint: string = MCP_ENDPOINTS.ZREAD): McpHttpClient {
+  let client = clients.get(endpoint)
+  if (!client) {
+    client = new McpHttpClient({ endpoint })
+    clients.set(endpoint, client)
+  }
+  return client
 }
 
-/** Test-only: clear the singleton. */
+/** Test-only: clear all cached MCP clients. */
 export function _resetMcpClientForTests(): void {
-  singletonClient = undefined
+  clients.clear()
 }
 
 export class McpHttpClient {

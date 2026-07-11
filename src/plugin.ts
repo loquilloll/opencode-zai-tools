@@ -4,7 +4,7 @@
  * Registers a configurable subset of 13 custom tools that call Z.AI's HTTP
  * APIs directly via `fetch`:
  *   - 8 vision tools (zai_vision_*)         → POST /chat/completions (glm-4.6v)
- *   - 1 web search tool (zai_search_web)    → POST /web_search
+ *   - 1 web search tool (zai_search_web)    → MCP-over-HTTP (web_search_prime/mcp)
  *   - 1 web reader tool (zai_read_page)     → POST /reader
  *   - 3 repo tools (zai_repo_*)             → MCP-over-HTTP (zread/mcp)
  *

@@ -36,9 +36,15 @@ const BASE_URLS: Record<ZaiMode, string> = {
   ZHIPU: "https://open.bigmodel.cn/api/paas/v4",
 }
 
-/** Public Z.AI MCP-over-HTTP endpoints (used by the repo tools). */
+/** Public Z.AI MCP-over-HTTP endpoints (used by the repo + search tools). */
 export const MCP_ENDPOINTS = {
   ZREAD: "https://api.z.ai/api/mcp/zread/mcp",
+  // Web search shares the GLM Coding Plan's web-search/web-reader quota
+  // (same pool as the reader), so it MUST go through the MCP `web_search_prime`
+  // tool — NOT the REST `POST /web_search` path on the coding base URL, which
+  // is a separately-billed surface that 429s with code 1113 ("no resource
+  // package") even when the Coding Plan quota is active. See search.ts.
+  WEB_SEARCH: "https://api.z.ai/api/mcp/web_search_prime/mcp",
 } as const
 
 const API_KEY_HELP_URL = "https://z.ai/manage-apikey/apikey-list"
