@@ -122,8 +122,18 @@ export async function withEnv<T>(
 /**
  * Build a stub ToolContext for invoking tool `.execute()` directly in tests.
  * Provides a non-aborted AbortSignal and no-op metadata/ask hooks.
+ *
+ * `overrides.ask` replaces the default permission hook (which silently
+ * allows everything); `overrides.worktree` replaces process.cwd() as both
+ * directory and worktree.
  */
-export function makeToolContext(timeoutMs?: number): {
+export function makeToolContext(
+  timeoutMs?: number,
+  overrides?: {
+    ask?: (input: unknown) => Promise<void>
+    worktree?: string
+  },
+): {
   sessionID: string
   messageID: string
   agent: string
@@ -138,14 +148,15 @@ export function makeToolContext(timeoutMs?: number): {
     const t = setTimeout(() => ctrl.abort(), timeoutMs)
     t.unref?.()
   }
+  const worktree = overrides?.worktree ?? process.cwd()
   return {
     sessionID: "test-session",
     messageID: "test-message",
     agent: "test",
-    directory: process.cwd(),
-    worktree: process.cwd(),
+    directory: worktree,
+    worktree,
     abort: ctrl.signal,
     metadata: () => {},
-    ask: async () => {},
+    ask: overrides?.ask ?? (async () => {}),
   }
 }

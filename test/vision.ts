@@ -4,9 +4,9 @@
  * hit Z.AI. Tests image.ts (base64 encoding) along the way.
  */
 
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs"
+import { mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os"
-import { join } from "node:path"
+import { dirname, join } from "node:path"
 
 /** Create a temp dir INSIDE the current worktree (so the boundary check
  *  passes), write a tiny PNG with valid magic bytes, return its path. */
@@ -21,6 +21,7 @@ function withTempPng(): { file: string; cleanup: () => void } {
 
 import { _resetConfigCacheForTests } from "../src/config.js"
 import { ValidationError } from "../src/errors.js"
+import { resolveImageSource } from "../src/image.js"
 import { visionTools } from "../src/vision.js"
 import { assert, jsonResponse, makeToolContext, mockFetch, runTests, withEnv } from "./harness.js"
 
@@ -287,7 +288,7 @@ await runTests("vision", {
     )
   },
 
-  "path outside the worktree is rejected with ValidationError": async () => {
+  "path outside the worktree is rejected when the permission ask is denied": async () => {
     _resetConfigCacheForTests()
     await withEnv(TEST_ENV, async () => {
       // Create a valid PNG file OUTSIDE process.cwd() (the test worktree)
@@ -303,15 +304,151 @@ await runTests("vision", {
           () =>
             visionTools.zai_vision_analyze_image.execute(
               { image_source: outsideFile },
-              makeContext(), // worktree = process.cwd()
+              makeToolContext(undefined, {
+                // Simulate the permission system denying the external dir.
+                ask: async () => {
+                  throw new Error("request rejected")
+                },
+              }),
             ),
           (err: unknown) => {
             if (!(err instanceof ValidationError)) return false
-            return /outside the project worktree/i.test(err.message)
+            return /outside the project worktree/i.test(err.message) && /permission denied/i.test(err.message)
           },
         )
       } finally {
         rmSync(outsideDir, { recursive: true, force: true })
+      }
+    })
+  },
+
+  "path outside the worktree is rejected when no permission hook exists": async () => {
+    // A context with a worktree but no `ask` hook (e.g. programmatic callers)
+    // keeps the old hard-reject behavior. Tested directly against the
+    // resolver since a real ToolContext always provides `ask`.
+    const outsideDir = mkdtempSync(join(tmpdir(), "zai-outside-"))
+    const outsideFile = join(outsideDir, "img.png")
+    writeFileSync(
+      outsideFile,
+      Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    )
+    try {
+      await assert.rejects(
+        () => resolveImageSource(outsideFile, { worktree: process.cwd() }),
+        (err: unknown) => {
+          if (!(err instanceof ValidationError)) return false
+          return /outside the project worktree/i.test(err.message)
+        },
+      )
+    } finally {
+      rmSync(outsideDir, { recursive: true, force: true })
+    }
+  },
+
+  "external file permitted by the permission ask is read and encoded": async () => {
+    _resetConfigCacheForTests()
+    await withEnv(TEST_ENV, async () => {
+      const outsideDir = mkdtempSync(join(tmpdir(), "zai-outside-"))
+      const outsideFile = join(outsideDir, "img.png")
+      writeFileSync(
+        outsideFile,
+        Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+      )
+      const asks: Array<Record<string, unknown>> = []
+      try {
+        const mock = mockFetch([jsonResponse({ choices: [{ message: { content: "x" } }] })])
+        try {
+          await visionTools.zai_vision_analyze_image.execute(
+            { image_source: outsideFile },
+            makeToolContext(undefined, {
+              // Simulate opencode's permission system allowing the external
+              // dir (e.g. a "Temp/**": "allow" rule in opencode config).
+              ask: async (input) => {
+                asks.push(input as Record<string, unknown>)
+              },
+            }),
+          )
+          const url = blocksFromCall(mock).find((b) => b.type === "image_url")?.image_url?.url ?? ""
+          assert.ok(url.startsWith("data:image/png;base64,"), `got: ${url.slice(0, 40)}…`)
+        } finally {
+          mock.restore()
+        }
+        // The ask must target the external_directory permission with a
+        // "<realParentDir>/*" pattern (forward slashes), like opencode's read tool.
+        assert.equal(asks.length, 1)
+        const ask = asks[0]
+        assert.equal(ask.permission, "external_directory")
+        assert.deepEqual(ask.always, ask.patterns)
+        const pattern = (ask.patterns as string[])[0]
+        assert.ok(!pattern.includes("\\"), `pattern must use forward slashes, got: ${pattern}`)
+        // Compare against the same realpath-based derivation the impl uses
+        // (native realpath on Windows expands 8.3 names / fixes casing).
+        const realFile = realpathSync.native(outsideFile)
+        const expectedGlob = dirname(realFile).split("\\").join("/") + "/*"
+        assert.equal(pattern.toLowerCase(), expectedGlob.toLowerCase())
+      } finally {
+        rmSync(outsideDir, { recursive: true, force: true })
+      }
+    })
+  },
+
+  "external file rejected by permission ask is NOT sent to the API": async () => {
+    _resetConfigCacheForTests()
+    await withEnv(TEST_ENV, async () => {
+      const outsideDir = mkdtempSync(join(tmpdir(), "zai-outside-"))
+      const outsideFile = join(outsideDir, "img.png")
+      writeFileSync(
+        outsideFile,
+        Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+      )
+      let fetchCalled = false
+      const original = globalThis.fetch
+      globalThis.fetch = (async () => {
+        fetchCalled = true
+        throw new Error("should not reach the API")
+      }) as typeof fetch
+      try {
+        await assert.rejects(
+          () =>
+            visionTools.zai_vision_analyze_image.execute(
+              { image_source: outsideFile },
+              makeToolContext(undefined, {
+                ask: async () => {
+                  throw new Error("denied")
+                },
+              }),
+            ),
+          (err: unknown) => err instanceof ValidationError,
+        )
+        assert.equal(fetchCalled, false, "no HTTP call may happen when permission is denied")
+      } finally {
+        globalThis.fetch = original
+        rmSync(outsideDir, { recursive: true, force: true })
+      }
+    })
+  },
+
+  "file inside the worktree does not trigger a permission ask": async () => {
+    _resetConfigCacheForTests()
+    await withEnv(TEST_ENV, async () => {
+      const { file, cleanup } = withTempPng()
+      try {
+        const mock = mockFetch([jsonResponse({ choices: [{ message: { content: "x" } }] })])
+        try {
+          await visionTools.zai_vision_analyze_image.execute(
+            { image_source: file },
+            makeToolContext(undefined, {
+              ask: async () => {
+                throw new Error("ask must not be called for in-worktree files")
+              },
+            }),
+          )
+          assert.ok(true)
+        } finally {
+          mock.restore()
+        }
+      } finally {
+        cleanup()
       }
     })
   },

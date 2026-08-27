@@ -109,7 +109,7 @@ export const visionTools: Record<string, ToolDefinition> = {
     },
     async execute(args, context) {
       const prompt = args.prompt?.trim() || DEFAULT_PROMPTS.analyze
-      const url = resolveImageSource(args.image_source, context.worktree)
+      const url = await resolveImageSource(args.image_source, context)
       const content = await callVision(
         [buildTextBlock(prompt, {}), { type: "image_url", image_url: { url } }],
         context.abort,
@@ -131,7 +131,7 @@ export const visionTools: Record<string, ToolDefinition> = {
     },
     async execute(args, context) {
       const prompt = args.prompt?.trim() || DEFAULT_PROMPTS.uiToCode
-      const url = resolveImageSource(args.image_source, context.worktree)
+      const url = await resolveImageSource(args.image_source, context)
       const content = await callVision(
         [
           buildTextBlock(prompt, { "Output type": args.output_type }),
@@ -156,7 +156,7 @@ export const visionTools: Record<string, ToolDefinition> = {
     },
     async execute(args, context) {
       const prompt = args.prompt?.trim() || DEFAULT_PROMPTS.extractText
-      const url = resolveImageSource(args.image_source, context.worktree)
+      const url = await resolveImageSource(args.image_source, context)
       const content = await callVision(
         [
           buildTextBlock(prompt, {
@@ -183,7 +183,7 @@ export const visionTools: Record<string, ToolDefinition> = {
     },
     async execute(args, context) {
       const prompt = args.prompt?.trim() || DEFAULT_PROMPTS.diagnoseError
-      const url = resolveImageSource(args.image_source, context.worktree)
+      const url = await resolveImageSource(args.image_source, context)
       const content = await callVision(
         [
           buildTextBlock(prompt, { Context: args.context }),
@@ -208,7 +208,7 @@ export const visionTools: Record<string, ToolDefinition> = {
     },
     async execute(args, context) {
       const prompt = args.prompt?.trim() || DEFAULT_PROMPTS.diagram
-      const url = resolveImageSource(args.image_source, context.worktree)
+      const url = await resolveImageSource(args.image_source, context)
       const content = await callVision(
         [
           buildTextBlock(prompt, { "Diagram type": args.diagram_type }),
@@ -233,7 +233,7 @@ export const visionTools: Record<string, ToolDefinition> = {
     },
     async execute(args, context) {
       const prompt = args.prompt?.trim() || DEFAULT_PROMPTS.chart
-      const url = resolveImageSource(args.image_source, context.worktree)
+      const url = await resolveImageSource(args.image_source, context)
       const content = await callVision(
         [
           buildTextBlock(prompt, { Focus: args.analysis_focus }),
@@ -255,8 +255,8 @@ export const visionTools: Record<string, ToolDefinition> = {
     },
     async execute(args, context) {
       const prompt = args.prompt?.trim() || DEFAULT_PROMPTS.diff
-      const expectedUrl = resolveImageSource(args.expected_image_source, context.worktree)
-      const actualUrl = resolveImageSource(args.actual_image_source, context.worktree)
+      const expectedUrl = await resolveImageSource(args.expected_image_source, context)
+      const actualUrl = await resolveImageSource(args.actual_image_source, context)
       const content = await callVision(
         [
           buildTextBlock(prompt, {}),
@@ -278,7 +278,7 @@ export const visionTools: Record<string, ToolDefinition> = {
     },
     async execute(args, context) {
       const prompt = args.prompt?.trim() || DEFAULT_PROMPTS.video
-      const url = resolveVideoSource(args.video_source, context.worktree)
+      const url = await resolveVideoSource(args.video_source, context)
       const content = await callVision(
         [buildTextBlock(prompt, {}), { type: "video_url", video_url: { url } }],
         context.abort,
