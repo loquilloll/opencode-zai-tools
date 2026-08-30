@@ -23,6 +23,7 @@ const FILES = [
   "test/vision.ts",
   "test/search.ts",
   "test/reader.ts",
+  "test/github.ts",
   "test/repo.ts",
   "test/mcp.ts",
   "test/shim.ts",

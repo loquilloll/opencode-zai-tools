@@ -10,9 +10,16 @@
 
 import { tool, type ToolDefinition } from "@opencode-ai/plugin"
 
-import { ValidationError } from "./errors.js"
-import { TimeoutError } from "./errors.js"
+import { McpError, TimeoutError, ValidationError } from "./errors.js"
 import { titledOutput } from "./format.js"
+import {
+  githubCodeSearch,
+  githubListTree,
+  githubReadFile,
+  hasGithubTokenAsync,
+  renderAsciiTree,
+  shouldFallbackToGithub,
+} from "./github.js"
 import { getMcpClient, type McpHttpClient } from "./mcp.js"
 import { posix as posixPath } from "node:path"
 
@@ -132,7 +139,7 @@ export async function collectTreeSnapshots(
 export const repoTools: Record<string, ToolDefinition> = {
   zai_repo_search: tool({
     description:
-      "Semantic search of a public GitHub repository's code and docs using Z.AI ZRead. Use for: finding usage examples, locating an API in a codebase, exploring an unfamiliar repo. Repository must be public, in 'owner/repo' format (e.g. 'facebook/react').",
+      "Semantic search of a public GitHub repository's code and docs using Z.AI ZRead. Use for: finding usage examples, locating an API in a codebase, exploring an unfamiliar repo. Repository must be public, in 'owner/repo' format (e.g. 'facebook/react'). If ZRead hasn't indexed the repo, falls back to GitHub code search when GITHUB_TOKEN is set (GitHub code search always requires a token); otherwise returns guidance on alternatives.",
     args: {
       repo: tool.schema
         .string()
@@ -147,18 +154,51 @@ export const repoTools: Record<string, ToolDefinition> = {
       validateRepo(args.repo)
       const client = getMcpClient()
       const language = args.language ?? "en"
-      const result = await client.callTool(
-        "search_doc",
-        { repo_name: args.repo, query: args.query, language },
-        { signal: context.abort },
-      )
-      return titledOutput(`Repo search — ${args.repo}`, result)
+      try {
+        const result = await client.callTool(
+          "search_doc",
+          { repo_name: args.repo, query: args.query, language },
+          { signal: context.abort },
+        )
+        return titledOutput(`Repo search — ${args.repo}`, result)
+      } catch (error) {
+        if (!shouldFallbackToGithub(error)) throw error
+        // ZRead hasn't crawled this repo. GitHub code search is the best
+        // fallback for "search", but it requires auth — either a
+        // GITHUB_TOKEN/GH_TOKEN env var or a logged-in `gh` CLI.
+        if (!(await hasGithubTokenAsync())) {
+          throw new McpError(
+            [
+              `Repository "${args.repo}" is not indexed by Z.AI ZRead, and GitHub code search requires a token.`,
+              "Options:",
+              "(1) run `gh auth login` (or set GITHUB_TOKEN) to enable the GitHub code-search fallback;",
+              `(2) use zai_repo_tree / zai_repo_read_file on this repo (they fall back to GitHub with no token);`,
+              `(3) browse it directly at https://github.com/${args.repo}.`,
+            ].join("\n"),
+            1001,
+          )
+        }
+        const { matches, total } = await githubCodeSearch(args.repo, args.query, context.abort)
+        if (matches.length === 0) {
+          return titledOutput(
+            `Repo search — ${args.repo} (via GitHub)`,
+            `No code matches for "${args.query}".`,
+          )
+        }
+        const header = `GitHub code search — ${matches.length} of ${total} match${
+          total === 1 ? "" : "es"
+        } for "${args.query}".\n\n`
+        const lines = matches.map(
+          (m, i) => `${i + 1}. ${m.path}\n   ${m.url}`,
+        )
+        return titledOutput(`Repo search — ${args.repo} (via GitHub)`, header + lines.join("\n\n"))
+      }
     },
   }),
 
   zai_repo_tree: tool({
     description:
-      "Get the directory structure of a public GitHub repository using Z.AI ZRead. Returns an ASCII tree. With depth>1, recursively expands immediate subdirectories. Use for: orienting in an unfamiliar repo, finding where code lives. Repository must be public, 'owner/repo' format.",
+      "Get the directory structure of a public GitHub repository using Z.AI ZRead. Returns an ASCII tree. With depth>1, recursively expands immediate subdirectories. Use for: orienting in an unfamiliar repo, finding where code lives. Repository must be public, 'owner/repo' format. If ZRead hasn't indexed the repo, falls back to the GitHub git-trees API (no token required) and renders the tree locally.",
     args: {
       repo: tool.schema.string().describe("Repository in 'owner/repo' format"),
       path: tool.schema
@@ -179,30 +219,46 @@ export const repoTools: Record<string, ToolDefinition> = {
       const depth = Math.max(1, Math.floor(args.depth ?? 1))
       const dirPath = normalizeDirPath(args.path)
 
-      if (depth === 1) {
-        const structure = await client.callTool(
-          "get_repo_structure",
-          dirPath ? { repo_name: args.repo, dir_path: dirPath } : { repo_name: args.repo },
-          { signal: context.abort },
-        )
-        return titledOutput(`Repo tree — ${args.repo}`, structure)
-      }
+      try {
+        if (depth === 1) {
+          const structure = await client.callTool(
+            "get_repo_structure",
+            dirPath ? { repo_name: args.repo, dir_path: dirPath } : { repo_name: args.repo },
+            { signal: context.abort },
+          )
+          return titledOutput(`Repo tree — ${args.repo}`, structure)
+        }
 
-      const snapshots = await collectTreeSnapshots(
-        client,
-        args.repo,
-        dirPath,
-        depth,
-        context.abort,
-      )
-      const rendered = snapshots.map((s) => `# ${s.path}\n\n${s.structure}`).join("\n\n")
-      return titledOutput(`Repo tree — ${args.repo} (depth ${depth})`, rendered)
+        const snapshots = await collectTreeSnapshots(
+          client,
+          args.repo,
+          dirPath,
+          depth,
+          context.abort,
+        )
+        const rendered = snapshots.map((s) => `# ${s.path}\n\n${s.structure}`).join("\n\n")
+        return titledOutput(`Repo tree — ${args.repo} (depth ${depth})`, rendered)
+      } catch (error) {
+        if (!shouldFallbackToGithub(error)) throw error
+        // ZRead hasn't crawled this repo — fetch the full recursive tree from
+        // GitHub in a single call and prune to the requested depth locally.
+        const { entries, truncated } = await githubListTree(args.repo, context.abort)
+        const tree = renderAsciiTree(entries, dirPath ?? "", depth)
+        const note = truncated
+          ? "\n\n(Note: GitHub truncated this tree at 100k entries; some deep paths may be missing.)"
+          : ""
+        const scope = dirPath ? ` — ${dirPath}` : ""
+        return titledOutput(
+          `Repo tree — ${args.repo}${scope} (via GitHub, depth ${depth})`,
+          (tree || "(empty tree)") + note,
+        )
+      }
     },
   }),
 
   zai_repo_read_file: tool({
     description:
-      "Read a single file from a public GitHub repository using Z.AI ZRead. Returns the file's contents. Use for: inspecting source without cloning. Repository must be public, 'owner/repo' format; path is relative to repo root.",
+      "Read a single file from a public GitHub repository using Z.AI ZRead. Returns the file's contents. Use for: inspecting source without cloning. Repository must be public, 'owner/repo' format; path is relative to repo root. If ZRead hasn't indexed the repo, falls back to the GitHub raw-content endpoint (no token required).",
     args: {
       repo: tool.schema.string().describe("Repository in 'owner/repo' format"),
       path: tool.schema.string().describe("File path relative to repository root"),
@@ -213,12 +269,19 @@ export const repoTools: Record<string, ToolDefinition> = {
         throw new ValidationError("File path is required")
       }
       const client = getMcpClient()
-      const content = await client.callTool(
-        "read_file",
-        { repo_name: args.repo, file_path: args.path },
-        { signal: context.abort },
-      )
-      return titledOutput(`${args.repo}/${args.path}`, content)
+      try {
+        const content = await client.callTool(
+          "read_file",
+          { repo_name: args.repo, file_path: args.path },
+          { signal: context.abort },
+        )
+        return titledOutput(`${args.repo}/${args.path}`, content)
+      } catch (error) {
+        if (!shouldFallbackToGithub(error)) throw error
+        // ZRead hasn't crawled this repo — fetch the raw file from GitHub.
+        const content = await githubReadFile(args.repo, args.path, context.abort)
+        return titledOutput(`${args.repo}/${args.path} (via GitHub)`, content)
+      }
     },
   }),
 }

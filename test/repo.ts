@@ -8,6 +8,7 @@
 
 import { _resetConfigCacheForTests } from "../src/config.js"
 import { TimeoutError, ValidationError } from "../src/errors.js"
+import { _setGhTokenProviderForTests } from "../src/github.js"
 import {
   collectTreeSnapshots,
   extractImmediateDirectories,
@@ -17,7 +18,7 @@ import {
   type RepoMcpClientLike,
 } from "../src/repo.js"
 import { _resetMcpClientForTests } from "../src/mcp.js"
-import { assert, jsonResponse, makeToolContext, mockFetch, runTests, withEnv } from "./harness.js"
+import { assert, jsonResponse, makeToolContext, mockFetch, runTests, textResponse, withEnv } from "./harness.js"
 
 const TEST_ENV = { Z_AI_API_KEY: "test-key", ZAI_MCP_RETRY_COUNT: "0" }
 
@@ -247,6 +248,316 @@ await runTests("repo — tools", {
         )
         const out = (result as { output: string }).output
         assert.match(out, /src\//)
+      } finally {
+        mock.restore()
+      }
+    })
+  },
+})
+
+/**
+ * Helpers for the GitHub-fallback wiring tests. The MCP client and the GitHub
+ * fallback both use global `fetch`, so one mock queue serves both: the first
+ * 3 entries are the MCP handshake (initialize → 202 → tools/call isError), and
+ * any 4th+ entry is the GitHub fallback call.
+ */
+function mcpNotIndexedResponses(toolCallId: number): Response[] {
+  return [
+    jsonResponse(
+      { jsonrpc: "2.0", id: 1, result: {} },
+      { headers: { "Mcp-Session-Id": "s" } },
+    ),
+    new Response(null, { status: 202 }),
+    jsonResponse({
+      jsonrpc: "2.0",
+      id: toolCallId,
+      result: {
+        content: [{ type: "text", text: '{"code":1001,"msg":"target not found, error: repo not found"}' }],
+        isError: true,
+      },
+    }),
+  ]
+}
+
+// Hermetic GitHub-fallback tests: stub the `gh` CLI token provider off so the
+// env var is the sole token source. Otherwise these tests would spawn the
+// real `gh` on the host machine (slow + environment-coupled), and the "no
+// token" cases would break wherever `gh` happens to be authenticated.
+_setGhTokenProviderForTests(async () => undefined)
+
+await runTests("repo — GitHub fallback when ZRead hasn't indexed a repo", {
+  "zai_repo_read_file falls back to raw.githubusercontent (HEAD ref)": async () => {
+    _resetConfigCacheForTests()
+    _resetMcpClientForTests()
+    await withEnv({ ...TEST_ENV, GITHUB_TOKEN: "" }, async () => {
+      const mock = mockFetch([
+        ...mcpNotIndexedResponses(2),
+        textResponse("name = \"parakeet-rs\"\n"),
+      ])
+      try {
+        const result = await repoTools.zai_repo_read_file.execute(
+          { repo: "altunenes/parakeet-rs", path: "Cargo.toml" },
+          makeToolContext(),
+        )
+        const r = result as { title: string; output: string }
+        assert.match(r.output, /parakeet-rs/)
+        assert.match(r.title, /via GitHub/)
+        // 3 MCP fetches + 1 GitHub fetch.
+        assert.equal(mock.calls.length, 4)
+        assert.match(
+          mock.calls[3]?.url ?? "",
+          /raw\.githubusercontent\.com\/altunenes\/parakeet-rs\/HEAD\/Cargo\.toml$/,
+        )
+      } finally {
+        mock.restore()
+      }
+    })
+  },
+
+  "zai_repo_read_file rethrows non-1001 MCP errors (no fallback)": async () => {
+    _resetConfigCacheForTests()
+    _resetMcpClientForTests()
+    await withEnv({ ...TEST_ENV, GITHUB_TOKEN: "" }, async () => {
+      const mock = mockFetch([
+        jsonResponse(
+          { jsonrpc: "2.0", id: 1, result: {} },
+          { headers: { "Mcp-Session-Id": "s" } },
+        ),
+        new Response(null, { status: 202 }),
+        // A generic isError (NOT repo-not-found) must not trigger fallback.
+        jsonResponse({
+          jsonrpc: "2.0",
+          id: 2,
+          result: {
+            content: [{ type: "text", text: "file not found in repo" }],
+            isError: true,
+          },
+        }),
+      ])
+      try {
+        await assert.rejects(
+          () =>
+            repoTools.zai_repo_read_file.execute(
+              { repo: "facebook/react", path: "nope.md" },
+              makeToolContext(),
+            ),
+          (err: unknown) => err instanceof Error && /file not found in repo/.test(err.message),
+        )
+        // Only the 3 MCP calls happened — no GitHub fetch.
+        assert.equal(mock.calls.length, 3)
+      } finally {
+        mock.restore()
+      }
+    })
+  },
+
+  "zai_repo_tree falls back to git-trees and renders a depth-1 tree": async () => {
+    _resetConfigCacheForTests()
+    _resetMcpClientForTests()
+    await withEnv({ ...TEST_ENV, GITHUB_TOKEN: "" }, async () => {
+      const mock = mockFetch([
+        ...mcpNotIndexedResponses(2),
+        jsonResponse({
+          tree: [
+            { path: "src", type: "tree" },
+            { path: "src/index.ts", type: "blob" },
+            { path: "README.md", type: "blob" },
+            { path: "docs", type: "tree" },
+          ],
+          truncated: false,
+        }),
+      ])
+      try {
+        const result = await repoTools.zai_repo_tree.execute(
+          { repo: "altunenes/parakeet-rs", depth: 1 },
+          makeToolContext(),
+        )
+        const r = result as { title: string; output: string }
+        assert.match(r.output, /src\//)
+        assert.match(r.output, /docs\//)
+        assert.match(r.output, /README\.md/)
+        assert.match(r.title, /via GitHub/)
+        // depth-1 prunes nested files.
+        assert.doesNotMatch(r.output, /index\.ts/)
+        assert.match(
+          mock.calls[3]?.url ?? "",
+          /api\.github\.com\/repos\/altunenes\/parakeet-rs\/git\/trees\/HEAD\?recursive=1$/,
+        )
+      } finally {
+        mock.restore()
+      }
+    })
+  },
+
+  "zai_repo_tree fallback honors depth>1 in a single GitHub call": async () => {
+    _resetConfigCacheForTests()
+    _resetMcpClientForTests()
+    await withEnv({ ...TEST_ENV, GITHUB_TOKEN: "" }, async () => {
+      const mock = mockFetch([
+        ...mcpNotIndexedResponses(2),
+        jsonResponse({
+          tree: [
+            { path: "src", type: "tree" },
+            { path: "src/index.ts", type: "blob" },
+            { path: "src/sub", type: "tree" },
+            { path: "src/sub/deep.ts", type: "blob" },
+          ],
+          truncated: false,
+        }),
+      ])
+      try {
+        const result = await repoTools.zai_repo_tree.execute(
+          { repo: "a/b", depth: 2 },
+          makeToolContext(),
+        )
+        const out = (result as { output: string }).output
+        assert.match(out, /index\.ts/)
+        assert.match(out, /sub\//)
+        // depth 2 prunes the 3-segment-deep file.
+        assert.doesNotMatch(out, /deep\.ts/)
+        // Still only ONE GitHub call (no BFS).
+        assert.equal(mock.calls.length, 4)
+      } finally {
+        mock.restore()
+      }
+    })
+  },
+
+  "zai_repo_tree fallback notes truncation": async () => {
+    _resetConfigCacheForTests()
+    _resetMcpClientForTests()
+    await withEnv({ ...TEST_ENV, GITHUB_TOKEN: "" }, async () => {
+      const mock = mockFetch([
+        ...mcpNotIndexedResponses(2),
+        jsonResponse({ tree: [{ path: "a", type: "blob" }], truncated: true }),
+      ])
+      try {
+        const result = await repoTools.zai_repo_tree.execute(
+          { repo: "a/b", depth: 1 },
+          makeToolContext(),
+        )
+        const out = (result as { output: string }).output
+        assert.match(out, /truncated/i)
+      } finally {
+        mock.restore()
+      }
+    })
+  },
+
+  "zai_repo_search without a token returns actionable guidance (no GitHub call)": async () => {
+    _resetConfigCacheForTests()
+    _resetMcpClientForTests()
+    await withEnv({ ...TEST_ENV, GITHUB_TOKEN: "" }, async () => {
+      const mock = mockFetch([...mcpNotIndexedResponses(2)])
+      try {
+        await assert.rejects(
+          () =>
+            repoTools.zai_repo_search.execute(
+              { repo: "thewh1teagle/sona", query: "diarize" },
+              makeToolContext(),
+            ),
+          (err: unknown) =>
+            err instanceof Error &&
+            /not indexed/i.test(err.message) &&
+            /GITHUB_TOKEN/.test(err.message) &&
+            /zai_repo_read_file/.test(err.message),
+        )
+        // No GitHub search call was made.
+        assert.equal(mock.calls.length, 3)
+      } finally {
+        mock.restore()
+      }
+    })
+  },
+
+  "zai_repo_search with a token falls back to GitHub code search": async () => {
+    _resetConfigCacheForTests()
+    _resetMcpClientForTests()
+    await withEnv({ ...TEST_ENV, GITHUB_TOKEN: "tok-123" }, async () => {
+      const mock = mockFetch([
+        ...mcpNotIndexedResponses(2),
+        jsonResponse({
+          total_count: 1,
+          items: [{ path: "src/lib.rs", html_url: "https://github.com/a/b/blob/HEAD/src/lib.rs" }],
+        }),
+      ])
+      try {
+        const result = await repoTools.zai_repo_search.execute(
+          { repo: "a/b", query: "diarize" },
+          makeToolContext(),
+        )
+        const r = result as { title: string; output: string }
+        assert.match(r.title, /via GitHub/)
+        assert.match(r.output, /src\/lib\.rs/)
+        assert.match(mock.calls[3]?.url ?? "", /search\/code/)
+      } finally {
+        mock.restore()
+      }
+    })
+  },
+})
+
+await runTests("repo — GitHub fallback on MCP transport failure (empty/garbled body)", {
+  "read_file falls back when ZRead returns an empty 200 body": async () => {
+    _resetConfigCacheForTests()
+    _resetMcpClientForTests()
+    await withEnv({ ...TEST_ENV, GITHUB_TOKEN: "" }, async () => {
+      const mock = mockFetch([
+        jsonResponse(
+          { jsonrpc: "2.0", id: 1, result: {} },
+          { headers: { "Mcp-Session-Id": "s" } },
+        ),
+        new Response(null, { status: 202 }),
+        // tools/call returns 200 with an EMPTY body → McpTransportError.
+        new Response("", { status: 200, headers: { "Content-Type": "text/event-stream" } }),
+        // GitHub raw fallback.
+        textResponse("name = \"parakeet-rs\"\n"),
+      ])
+      try {
+        const result = await repoTools.zai_repo_read_file.execute(
+          { repo: "altunenes/parakeet-rs", path: "Cargo.toml" },
+          makeToolContext(),
+        )
+        const r = result as { title: string; output: string }
+        assert.match(r.output, /parakeet-rs/)
+        assert.match(r.title, /via GitHub/)
+        assert.match(
+          mock.calls[3]?.url ?? "",
+          /raw\.githubusercontent\.com\/altunenes\/parakeet-rs\/HEAD\/Cargo\.toml$/,
+        )
+      } finally {
+        mock.restore()
+      }
+    })
+  },
+
+  "read_file falls back when ZRead returns a non-envelope gateway body": async () => {
+    _resetConfigCacheForTests()
+    _resetMcpClientForTests()
+    await withEnv({ ...TEST_ENV, GITHUB_TOKEN: "" }, async () => {
+      // The gateway returns the 1001 error WITHOUT jsonrpc framing — the old
+      // client threw "empty or unparseable" and discarded it; now it surfaces
+      // the body and the repo tool falls back to GitHub.
+      const gatewayBody = JSON.stringify({
+        error: { code: "1210", message: '{"code":1001,"msg":"target not found, error: repo not found"}' },
+      })
+      const mock = mockFetch([
+        jsonResponse(
+          { jsonrpc: "2.0", id: 1, result: {} },
+          { headers: { "Mcp-Session-Id": "s" } },
+        ),
+        new Response(null, { status: 202 }),
+        textResponse(gatewayBody, { headers: { "Content-Type": "application/json" } }),
+        textResponse("file contents here\n"),
+      ])
+      try {
+        const result = await repoTools.zai_repo_read_file.execute(
+          { repo: "a/b", path: "Cargo.toml" },
+          makeToolContext(),
+        )
+        const r = result as { title: string; output: string }
+        assert.match(r.output, /file contents here/)
+        assert.match(r.title, /via GitHub/)
       } finally {
         mock.restore()
       }

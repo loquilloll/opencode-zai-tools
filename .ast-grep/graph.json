@@ -1,0 +1,2759 @@
+{
+  "version": 2,
+  "updatedAt": "2026-08-27T20:38:47.123Z",
+  "worktree": "C:\\Users\\alvins\\Documents\\git\\opencode-zai-tools",
+  "worktreeGraph": {
+    "builtAt": "2026-08-27T20:38:47.123Z",
+    "sourceManifest": [
+      {
+        "file": "scripts\\run-tests.mjs",
+        "mtimeMs": 1783860643255.1257,
+        "size": 1865
+      },
+      {
+        "file": "src\\config.ts",
+        "mtimeMs": 1783808762924.114,
+        "size": 4226
+      },
+      {
+        "file": "src\\errors.ts",
+        "mtimeMs": 1783870672650.7705,
+        "size": 3612
+      },
+      {
+        "file": "src\\format.ts",
+        "mtimeMs": 1782822169088.5679,
+        "size": 1911
+      },
+      {
+        "file": "src\\github.ts",
+        "mtimeMs": 1783872322796.8608,
+        "size": 17833
+      },
+      {
+        "file": "src\\http.ts",
+        "mtimeMs": 1783808867864.145,
+        "size": 7588
+      },
+      {
+        "file": "src\\image.ts",
+        "mtimeMs": 1787862804135.5706,
+        "size": 9972
+      },
+      {
+        "file": "src\\mcp.ts",
+        "mtimeMs": 1783870731847.5432,
+        "size": 14798
+      },
+      {
+        "file": "src\\plugin-config.ts",
+        "mtimeMs": 1782823300199.9236,
+        "size": 10842
+      },
+      {
+        "file": "src\\plugin.ts",
+        "mtimeMs": 1783808858462.4915,
+        "size": 2896
+      },
+      {
+        "file": "src\\reader.ts",
+        "mtimeMs": 1782822169091.4106,
+        "size": 2693
+      },
+      {
+        "file": "src\\repo.ts",
+        "mtimeMs": 1783872375493.4507,
+        "size": 11076
+      },
+      {
+        "file": "src\\search.ts",
+        "mtimeMs": 1783808795684.1865,
+        "size": 4105
+      },
+      {
+        "file": "src\\vision.ts",
+        "mtimeMs": 1787862821827.6602,
+        "size": 11674
+      },
+      {
+        "file": "test\\config.ts",
+        "mtimeMs": 1782868657915.444,
+        "size": 3614
+      },
+      {
+        "file": "test\\github.ts",
+        "mtimeMs": 1783872747887.5674,
+        "size": 14997
+      },
+      {
+        "file": "test\\harness.ts",
+        "mtimeMs": 1787862946322.767,
+        "size": 4619
+      },
+      {
+        "file": "test\\http.ts",
+        "mtimeMs": 1782868926920.356,
+        "size": 9768
+      },
+      {
+        "file": "test\\mcp.ts",
+        "mtimeMs": 1783871055868.5276,
+        "size": 20895
+      },
+      {
+        "file": "test\\plugin-config.ts",
+        "mtimeMs": 1782823493373.4424,
+        "size": 12156
+      },
+      {
+        "file": "test\\reader.ts",
+        "mtimeMs": 1782822169095.6562,
+        "size": 4254
+      },
+      {
+        "file": "test\\repo.ts",
+        "mtimeMs": 1783872568782.0083,
+        "size": 19861
+      },
+      {
+        "file": "test\\search.ts",
+        "mtimeMs": 1783808831981.1445,
+        "size": 8166
+      },
+      {
+        "file": "test\\shim.ts",
+        "mtimeMs": 1782822169096.6653,
+        "size": 1309
+      },
+      {
+        "file": "test\\smoke-all.ts",
+        "mtimeMs": 1782867902500.914,
+        "size": 7622
+      },
+      {
+        "file": "test\\smoke.ts",
+        "mtimeMs": 1782822169096.6653,
+        "size": 2595
+      },
+      {
+        "file": "test\\vision.ts",
+        "mtimeMs": 1787862961329.9028,
+        "size": 17583
+      }
+    ],
+    "graph": {
+      "nodes": [
+        "test\\github.ts",
+        "test\\harness.ts",
+        "test\\http.ts",
+        "test\\mcp.ts",
+        "test\\plugin-config.ts",
+        "test\\repo.ts",
+        "test\\search.ts",
+        "test\\shim.ts",
+        "test\\smoke-all.ts",
+        "test\\smoke.ts",
+        "test\\vision.ts",
+        "src\\config.ts",
+        "src\\errors.ts",
+        "src\\format.ts",
+        "src\\github.ts",
+        "src\\http.ts",
+        "src\\image.ts",
+        "src\\mcp.ts",
+        "src\\plugin-config.ts",
+        "src\\plugin.ts",
+        "src\\reader.ts",
+        "src\\repo.ts",
+        "src\\search.ts",
+        "src\\vision.ts",
+        "scripts\\run-tests.mjs"
+      ],
+      "edges": [
+        {
+          "src": "test\\harness.ts",
+          "dst": "test\\harness.ts",
+          "weight": 0.1,
+          "ident": "TestFn"
+        },
+        {
+          "src": "test\\harness.ts",
+          "dst": "test\\harness.ts",
+          "weight": 0.1,
+          "ident": "FetchCall"
+        },
+        {
+          "src": "test\\harness.ts",
+          "dst": "test\\harness.ts",
+          "weight": 0.1,
+          "ident": "mockFetch"
+        },
+        {
+          "src": "test\\harness.ts",
+          "dst": "test\\harness.ts",
+          "weight": 0.1,
+          "ident": "jsonResponse"
+        },
+        {
+          "src": "test\\harness.ts",
+          "dst": "test\\harness.ts",
+          "weight": 0.1,
+          "ident": "textResponse"
+        },
+        {
+          "src": "test\\harness.ts",
+          "dst": "test\\harness.ts",
+          "weight": 0.1,
+          "ident": "TestResult"
+        },
+        {
+          "src": "test\\harness.ts",
+          "dst": "test\\harness.ts",
+          "weight": 0.1,
+          "ident": "runTests"
+        },
+        {
+          "src": "test\\harness.ts",
+          "dst": "test\\harness.ts",
+          "weight": 0.1,
+          "ident": "withEnv"
+        },
+        {
+          "src": "test\\harness.ts",
+          "dst": "test\\harness.ts",
+          "weight": 0.1,
+          "ident": "makeToolContext"
+        },
+        {
+          "src": "test\\mcp.ts",
+          "dst": "test\\mcp.ts",
+          "weight": 0.1,
+          "ident": "CapturedRequest"
+        },
+        {
+          "src": "test\\mcp.ts",
+          "dst": "test\\mcp.ts",
+          "weight": 0.1,
+          "ident": "parseRequests"
+        },
+        {
+          "src": "test\\mcp.ts",
+          "dst": "test\\mcp.ts",
+          "weight": 0.1,
+          "ident": "sseResponse"
+        },
+        {
+          "src": "test\\mcp.ts",
+          "dst": "test\\mcp.ts",
+          "weight": 0.1,
+          "ident": "sseMultiResponse"
+        },
+        {
+          "src": "test\\plugin-config.ts",
+          "dst": "test\\plugin-config.ts",
+          "weight": 0.1,
+          "ident": "withWorktree"
+        },
+        {
+          "src": "test\\plugin-config.ts",
+          "dst": "test\\plugin-config.ts",
+          "weight": 0.1,
+          "ident": "noGlobal"
+        },
+        {
+          "src": "test\\repo.ts",
+          "dst": "test\\repo.ts",
+          "weight": 0.1,
+          "ident": "callTool"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\mcp.ts",
+          "weight": 0.1,
+          "ident": "callTool"
+        },
+        {
+          "src": "src\\repo.ts",
+          "dst": "src\\repo.ts",
+          "weight": 0.1,
+          "ident": "callTool"
+        },
+        {
+          "src": "test\\repo.ts",
+          "dst": "test\\repo.ts",
+          "weight": 0.1,
+          "ident": "mcpNotIndexedResponses"
+        },
+        {
+          "src": "test\\search.ts",
+          "dst": "test\\search.ts",
+          "weight": 0.1,
+          "ident": "webSearchCallResponse"
+        },
+        {
+          "src": "test\\search.ts",
+          "dst": "test\\search.ts",
+          "weight": 0.1,
+          "ident": "mockMcpSearch"
+        },
+        {
+          "src": "test\\search.ts",
+          "dst": "test\\search.ts",
+          "weight": 0.1,
+          "ident": "readToolCall"
+        },
+        {
+          "src": "test\\smoke-all.ts",
+          "dst": "test\\smoke-all.ts",
+          "weight": 0.1,
+          "ident": "makeContext"
+        },
+        {
+          "src": "test\\smoke-all.ts",
+          "dst": "test\\smoke-all.ts",
+          "weight": 0.1,
+          "ident": "ToolCase"
+        },
+        {
+          "src": "test\\smoke-all.ts",
+          "dst": "test\\smoke-all.ts",
+          "weight": 0.1,
+          "ident": "classify"
+        },
+        {
+          "src": "test\\smoke.ts",
+          "dst": "test\\smoke.ts",
+          "weight": 0.1,
+          "ident": "summarize"
+        },
+        {
+          "src": "test\\vision.ts",
+          "dst": "test\\vision.ts",
+          "weight": 0.1,
+          "ident": "withTempPng"
+        },
+        {
+          "src": "test\\vision.ts",
+          "dst": "test\\vision.ts",
+          "weight": 0.1,
+          "ident": "ContentBlock"
+        },
+        {
+          "src": "src\\vision.ts",
+          "dst": "src\\vision.ts",
+          "weight": 0.1,
+          "ident": "ContentBlock"
+        },
+        {
+          "src": "test\\vision.ts",
+          "dst": "test\\vision.ts",
+          "weight": 0.1,
+          "ident": "blocksFromCall"
+        },
+        {
+          "src": "test\\vision.ts",
+          "dst": "test\\vision.ts",
+          "weight": 0.1,
+          "ident": "parsedBody"
+        },
+        {
+          "src": "src\\config.ts",
+          "dst": "src\\config.ts",
+          "weight": 1.4142135623730951,
+          "ident": "ZaiMode"
+        },
+        {
+          "src": "src\\config.ts",
+          "dst": "src\\config.ts",
+          "weight": 10,
+          "ident": "ZaiConfig"
+        },
+        {
+          "src": "src\\http.ts",
+          "dst": "src\\config.ts",
+          "weight": 14.142135623730951,
+          "ident": "ZaiConfig"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\config.ts",
+          "weight": 10,
+          "ident": "ZaiConfig"
+        },
+        {
+          "src": "src\\config.ts",
+          "dst": "src\\config.ts",
+          "weight": 0.1,
+          "ident": "getApiKeyHelpUrl"
+        },
+        {
+          "src": "src\\config.ts",
+          "dst": "src\\config.ts",
+          "weight": 0.1,
+          "ident": "parseEnvInt"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "parseEnvInt"
+        },
+        {
+          "src": "src\\config.ts",
+          "dst": "src\\config.ts",
+          "weight": 0.1,
+          "ident": "parseEnvFloat"
+        },
+        {
+          "src": "src\\config.ts",
+          "dst": "src\\config.ts",
+          "weight": 0.1,
+          "ident": "loadConfig"
+        },
+        {
+          "src": "src\\config.ts",
+          "dst": "src\\config.ts",
+          "weight": 0.1,
+          "ident": "_resetConfigCacheForTests"
+        },
+        {
+          "src": "test\\http.ts",
+          "dst": "src\\errors.ts",
+          "weight": 10,
+          "ident": "AuthError"
+        },
+        {
+          "src": "src\\config.ts",
+          "dst": "src\\errors.ts",
+          "weight": 10,
+          "ident": "AuthError"
+        },
+        {
+          "src": "src\\errors.ts",
+          "dst": "src\\errors.ts",
+          "weight": 20,
+          "ident": "AuthError"
+        },
+        {
+          "src": "src\\http.ts",
+          "dst": "src\\errors.ts",
+          "weight": 10,
+          "ident": "AuthError"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\errors.ts",
+          "weight": 10,
+          "ident": "AuthError"
+        },
+        {
+          "src": "src\\errors.ts",
+          "dst": "src\\errors.ts",
+          "weight": 2.6457513110645907,
+          "ident": "constructor"
+        },
+        {
+          "src": "src\\errors.ts",
+          "dst": "src\\http.ts",
+          "weight": 2.6457513110645907,
+          "ident": "constructor"
+        },
+        {
+          "src": "src\\errors.ts",
+          "dst": "src\\mcp.ts",
+          "weight": 2.6457513110645907,
+          "ident": "constructor"
+        },
+        {
+          "src": "test\\github.ts",
+          "dst": "src\\errors.ts",
+          "weight": 14.142135623730951,
+          "ident": "ApiError"
+        },
+        {
+          "src": "src\\errors.ts",
+          "dst": "src\\errors.ts",
+          "weight": 20,
+          "ident": "ApiError"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\errors.ts",
+          "weight": 24.49489742783178,
+          "ident": "ApiError"
+        },
+        {
+          "src": "src\\http.ts",
+          "dst": "src\\errors.ts",
+          "weight": 17.32050807568877,
+          "ident": "ApiError"
+        },
+        {
+          "src": "src\\reader.ts",
+          "dst": "src\\errors.ts",
+          "weight": 10,
+          "ident": "ApiError"
+        },
+        {
+          "src": "src\\search.ts",
+          "dst": "src\\errors.ts",
+          "weight": 10,
+          "ident": "ApiError"
+        },
+        {
+          "src": "src\\vision.ts",
+          "dst": "src\\errors.ts",
+          "weight": 500,
+          "ident": "ApiError"
+        },
+        {
+          "src": "src\\errors.ts",
+          "dst": "src\\errors.ts",
+          "weight": 20,
+          "ident": "TimeoutError"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\errors.ts",
+          "weight": 17.32050807568877,
+          "ident": "TimeoutError"
+        },
+        {
+          "src": "src\\http.ts",
+          "dst": "src\\errors.ts",
+          "weight": 17.32050807568877,
+          "ident": "TimeoutError"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\errors.ts",
+          "weight": 14.142135623730951,
+          "ident": "TimeoutError"
+        },
+        {
+          "src": "src\\repo.ts",
+          "dst": "src\\errors.ts",
+          "weight": 10,
+          "ident": "TimeoutError"
+        },
+        {
+          "src": "src\\errors.ts",
+          "dst": "src\\errors.ts",
+          "weight": 14.142135623730951,
+          "ident": "NetworkError"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\errors.ts",
+          "weight": 10,
+          "ident": "NetworkError"
+        },
+        {
+          "src": "src\\http.ts",
+          "dst": "src\\errors.ts",
+          "weight": 10,
+          "ident": "NetworkError"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\errors.ts",
+          "weight": 10,
+          "ident": "NetworkError"
+        },
+        {
+          "src": "src\\errors.ts",
+          "dst": "src\\errors.ts",
+          "weight": 20,
+          "ident": "ValidationError"
+        },
+        {
+          "src": "src\\image.ts",
+          "dst": "src\\errors.ts",
+          "weight": 1500,
+          "ident": "ValidationError"
+        },
+        {
+          "src": "src\\repo.ts",
+          "dst": "src\\errors.ts",
+          "weight": 14.142135623730951,
+          "ident": "ValidationError"
+        },
+        {
+          "src": "test\\github.ts",
+          "dst": "src\\errors.ts",
+          "weight": 31.622776601683796,
+          "ident": "McpError"
+        },
+        {
+          "src": "src\\errors.ts",
+          "dst": "src\\errors.ts",
+          "weight": 26.457513110645905,
+          "ident": "McpError"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\errors.ts",
+          "weight": 20,
+          "ident": "McpError"
+        },
+        {
+          "src": "src\\repo.ts",
+          "dst": "src\\errors.ts",
+          "weight": 10,
+          "ident": "McpError"
+        },
+        {
+          "src": "test\\github.ts",
+          "dst": "src\\errors.ts",
+          "weight": 14.142135623730951,
+          "ident": "McpTransportError"
+        },
+        {
+          "src": "src\\errors.ts",
+          "dst": "src\\errors.ts",
+          "weight": 20,
+          "ident": "McpTransportError"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\errors.ts",
+          "weight": 17.32050807568877,
+          "ident": "McpTransportError"
+        },
+        {
+          "src": "src\\errors.ts",
+          "dst": "src\\errors.ts",
+          "weight": 10,
+          "ident": "isNonRetriable"
+        },
+        {
+          "src": "src\\errors.ts",
+          "dst": "src\\errors.ts",
+          "weight": 17.32050807568877,
+          "ident": "isHttpStatusNonRetriable"
+        },
+        {
+          "src": "src\\format.ts",
+          "dst": "src\\format.ts",
+          "weight": 0.1,
+          "ident": "truncate"
+        },
+        {
+          "src": "src\\format.ts",
+          "dst": "src\\format.ts",
+          "weight": 0.1,
+          "ident": "WebSearchEntry"
+        },
+        {
+          "src": "src\\format.ts",
+          "dst": "src\\format.ts",
+          "weight": 0.1,
+          "ident": "formatSearchResults"
+        },
+        {
+          "src": "src\\format.ts",
+          "dst": "src\\format.ts",
+          "weight": 0.1,
+          "ident": "titledOutput"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "getGithubTokenAsync"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "hasGithubTokenAsync"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "resolveGhCliToken"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "ghCliTokenProvider"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "_setGhTokenProviderForTests"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "findGhBinary"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "SpawnResult"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "runSpawn"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "coreFetch"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "parseGithubMessage"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "buildGithubError"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "githubFetchText"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "githubFetchJson"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "encodePath"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "githubReadFile"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "GithubTreeEntry"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "GithubTree"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "githubListTree"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "GithubCodeMatch"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "githubCodeSearch"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 22.360679774997898,
+          "ident": "TreeNode"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "makeNode"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "compareNodes"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "insertNode"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "renderNode"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "renderAsciiTree"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "isRepoNotIndexedError"
+        },
+        {
+          "src": "src\\github.ts",
+          "dst": "src\\github.ts",
+          "weight": 0.1,
+          "ident": "shouldFallbackToGithub"
+        },
+        {
+          "src": "src\\http.ts",
+          "dst": "src\\http.ts",
+          "weight": 10,
+          "ident": "RequestOptions"
+        },
+        {
+          "src": "test\\http.ts",
+          "dst": "src\\http.ts",
+          "weight": 34.64101615137754,
+          "ident": "ZaiHttpClient"
+        },
+        {
+          "src": "src\\reader.ts",
+          "dst": "src\\http.ts",
+          "weight": 10,
+          "ident": "ZaiHttpClient"
+        },
+        {
+          "src": "src\\vision.ts",
+          "dst": "src\\http.ts",
+          "weight": 500,
+          "ident": "ZaiHttpClient"
+        },
+        {
+          "src": "src\\http.ts",
+          "dst": "src\\http.ts",
+          "weight": 0.1,
+          "ident": "post"
+        },
+        {
+          "src": "src\\http.ts",
+          "dst": "src\\http.ts",
+          "weight": 0.1,
+          "ident": "postOnce"
+        },
+        {
+          "src": "src\\http.ts",
+          "dst": "src\\http.ts",
+          "weight": 0.1,
+          "ident": "safeParseWrappedError"
+        },
+        {
+          "src": "src\\http.ts",
+          "dst": "src\\http.ts",
+          "weight": 0.1,
+          "ident": "buildHttpError"
+        },
+        {
+          "src": "src\\http.ts",
+          "dst": "src\\http.ts",
+          "weight": 0.1,
+          "ident": "withRetry"
+        },
+        {
+          "src": "src\\image.ts",
+          "dst": "src\\image.ts",
+          "weight": 0.1,
+          "ident": "isUrl"
+        },
+        {
+          "src": "src\\image.ts",
+          "dst": "src\\image.ts",
+          "weight": 500,
+          "ident": "AskInput"
+        },
+        {
+          "src": "src\\image.ts",
+          "dst": "src\\image.ts",
+          "weight": 50,
+          "ident": "AskFn"
+        },
+        {
+          "src": "src\\image.ts",
+          "dst": "src\\image.ts",
+          "weight": 500,
+          "ident": "SourceContext"
+        },
+        {
+          "src": "src\\image.ts",
+          "dst": "src\\image.ts",
+          "weight": 0.1,
+          "ident": "resolveImageSource"
+        },
+        {
+          "src": "src\\image.ts",
+          "dst": "src\\image.ts",
+          "weight": 0.1,
+          "ident": "resolveVideoSource"
+        },
+        {
+          "src": "src\\image.ts",
+          "dst": "src\\image.ts",
+          "weight": 0.1,
+          "ident": "toSourceContext"
+        },
+        {
+          "src": "src\\image.ts",
+          "dst": "src\\image.ts",
+          "weight": 0.1,
+          "ident": "LoadedFile"
+        },
+        {
+          "src": "src\\image.ts",
+          "dst": "src\\image.ts",
+          "weight": 0.1,
+          "ident": "loadAndValidate"
+        },
+        {
+          "src": "src\\image.ts",
+          "dst": "src\\image.ts",
+          "weight": 0.1,
+          "ident": "assertExternalDirectory"
+        },
+        {
+          "src": "src\\image.ts",
+          "dst": "src\\image.ts",
+          "weight": 0.1,
+          "ident": "realpathSafe"
+        },
+        {
+          "src": "src\\image.ts",
+          "dst": "src\\image.ts",
+          "weight": 0.1,
+          "ident": "validateMagicBytes"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\mcp.ts",
+          "weight": 10,
+          "ident": "JsonRpcRequest"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\mcp.ts",
+          "weight": 0.1,
+          "ident": "JsonRpcResponse"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\mcp.ts",
+          "weight": 0.1,
+          "ident": "McpToolResultContent"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\mcp.ts",
+          "weight": 0.1,
+          "ident": "McpToolResult"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\mcp.ts",
+          "weight": 10,
+          "ident": "McpCallOptions"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\mcp.ts",
+          "weight": 0.1,
+          "ident": "getMcpClient"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\mcp.ts",
+          "weight": 0.1,
+          "ident": "_resetMcpClientForTests"
+        },
+        {
+          "src": "test\\mcp.ts",
+          "dst": "src\\mcp.ts",
+          "weight": 42.426406871192846,
+          "ident": "McpHttpClient"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\mcp.ts",
+          "weight": 14.142135623730951,
+          "ident": "McpHttpClient"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\mcp.ts",
+          "weight": 0.1,
+          "ident": "resetSession"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\mcp.ts",
+          "weight": 0.1,
+          "ident": "ensureInitialized"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\mcp.ts",
+          "weight": 0.1,
+          "ident": "doInitialize"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\mcp.ts",
+          "weight": 0.1,
+          "ident": "sendRequest"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\mcp.ts",
+          "weight": 0.1,
+          "ident": "sendRaw"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\mcp.ts",
+          "weight": 0.1,
+          "ident": "findFirstJsonRpcEventInText"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\mcp.ts",
+          "weight": 0.1,
+          "ident": "parseSseEvent"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\mcp.ts",
+          "weight": 0.1,
+          "ident": "safeParseJsonRpc"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\mcp.ts",
+          "weight": 0.1,
+          "ident": "extractEmbeddedMessage"
+        },
+        {
+          "src": "src\\mcp.ts",
+          "dst": "src\\mcp.ts",
+          "weight": 0.1,
+          "ident": "buildTransportError"
+        },
+        {
+          "src": "test\\plugin-config.ts",
+          "dst": "src\\plugin-config.ts",
+          "weight": 10,
+          "ident": "PluginConfig"
+        },
+        {
+          "src": "src\\plugin-config.ts",
+          "dst": "src\\plugin-config.ts",
+          "weight": 30,
+          "ident": "PluginConfig"
+        },
+        {
+          "src": "src\\plugin-config.ts",
+          "dst": "src\\plugin-config.ts",
+          "weight": 0.1,
+          "ident": "loadPluginConfig"
+        },
+        {
+          "src": "src\\plugin-config.ts",
+          "dst": "src\\plugin-config.ts",
+          "weight": 0.1,
+          "ident": "findFirst"
+        },
+        {
+          "src": "src\\plugin-config.ts",
+          "dst": "src\\plugin-config.ts",
+          "weight": 0.1,
+          "ident": "envOverridePath"
+        },
+        {
+          "src": "src\\plugin-config.ts",
+          "dst": "src\\plugin-config.ts",
+          "weight": 0.1,
+          "ident": "readConfigFile"
+        },
+        {
+          "src": "src\\plugin-config.ts",
+          "dst": "src\\plugin-config.ts",
+          "weight": 0.1,
+          "ident": "stripJsoncComments"
+        },
+        {
+          "src": "src\\plugin-config.ts",
+          "dst": "src\\plugin-config.ts",
+          "weight": 0.1,
+          "ident": "validateConfig"
+        },
+        {
+          "src": "src\\plugin-config.ts",
+          "dst": "src\\plugin-config.ts",
+          "weight": 0.1,
+          "ident": "mergeConfigs"
+        },
+        {
+          "src": "src\\plugin-config.ts",
+          "dst": "src\\plugin-config.ts",
+          "weight": 10,
+          "ident": "SelectionResult"
+        },
+        {
+          "src": "src\\plugin-config.ts",
+          "dst": "src\\plugin-config.ts",
+          "weight": 0.1,
+          "ident": "resolveNames"
+        },
+        {
+          "src": "src\\plugin-config.ts",
+          "dst": "src\\plugin-config.ts",
+          "weight": 0.1,
+          "ident": "selectTools"
+        },
+        {
+          "src": "src\\reader.ts",
+          "dst": "src\\reader.ts",
+          "weight": 10,
+          "ident": "ReaderRequestBody"
+        },
+        {
+          "src": "src\\reader.ts",
+          "dst": "src\\reader.ts",
+          "weight": 0.1,
+          "ident": "ReaderResponse"
+        },
+        {
+          "src": "src\\errors.ts",
+          "dst": "src\\reader.ts",
+          "weight": 1,
+          "ident": "execute"
+        },
+        {
+          "src": "src\\errors.ts",
+          "dst": "src\\repo.ts",
+          "weight": 1,
+          "ident": "execute"
+        },
+        {
+          "src": "src\\errors.ts",
+          "dst": "src\\search.ts",
+          "weight": 1,
+          "ident": "execute"
+        },
+        {
+          "src": "src\\errors.ts",
+          "dst": "src\\vision.ts",
+          "weight": 1,
+          "ident": "execute"
+        },
+        {
+          "src": "src\\repo.ts",
+          "dst": "src\\repo.ts",
+          "weight": 0.1,
+          "ident": "validateRepo"
+        },
+        {
+          "src": "src\\repo.ts",
+          "dst": "src\\repo.ts",
+          "weight": 0.1,
+          "ident": "normalizeDirPath"
+        },
+        {
+          "src": "src\\repo.ts",
+          "dst": "src\\repo.ts",
+          "weight": 0.1,
+          "ident": "TreeSnapshot"
+        },
+        {
+          "src": "test\\repo.ts",
+          "dst": "src\\repo.ts",
+          "weight": 24.49489742783178,
+          "ident": "RepoMcpClientLike"
+        },
+        {
+          "src": "src\\repo.ts",
+          "dst": "src\\repo.ts",
+          "weight": 10,
+          "ident": "RepoMcpClientLike"
+        },
+        {
+          "src": "src\\repo.ts",
+          "dst": "src\\repo.ts",
+          "weight": 0.1,
+          "ident": "extractStructureBlock"
+        },
+        {
+          "src": "src\\repo.ts",
+          "dst": "src\\repo.ts",
+          "weight": 0.1,
+          "ident": "extractImmediateDirectories"
+        },
+        {
+          "src": "src\\repo.ts",
+          "dst": "src\\repo.ts",
+          "weight": 0.1,
+          "ident": "collectTreeSnapshots"
+        },
+        {
+          "src": "src\\search.ts",
+          "dst": "src\\search.ts",
+          "weight": 0.1,
+          "ident": "Recency"
+        },
+        {
+          "src": "src\\search.ts",
+          "dst": "src\\search.ts",
+          "weight": 0.1,
+          "ident": "WebSearchResult"
+        },
+        {
+          "src": "src\\search.ts",
+          "dst": "src\\search.ts",
+          "weight": 0.1,
+          "ident": "parseSearchResults"
+        },
+        {
+          "src": "src\\vision.ts",
+          "dst": "src\\vision.ts",
+          "weight": 0.1,
+          "ident": "ImageUrlBlock"
+        },
+        {
+          "src": "src\\vision.ts",
+          "dst": "src\\vision.ts",
+          "weight": 0.1,
+          "ident": "VideoUrlBlock"
+        },
+        {
+          "src": "src\\vision.ts",
+          "dst": "src\\vision.ts",
+          "weight": 500,
+          "ident": "TextBlock"
+        },
+        {
+          "src": "src\\vision.ts",
+          "dst": "src\\vision.ts",
+          "weight": 0.1,
+          "ident": "ChatResponse"
+        },
+        {
+          "src": "src\\vision.ts",
+          "dst": "src\\vision.ts",
+          "weight": 0.1,
+          "ident": "callVision"
+        },
+        {
+          "src": "src\\vision.ts",
+          "dst": "src\\vision.ts",
+          "weight": 0.1,
+          "ident": "buildTextBlock"
+        }
+      ]
+    },
+    "scores": {
+      "test\\github.ts": 0.006134969325153374,
+      "test\\harness.ts": 0.04090794965666338,
+      "test\\http.ts": 0.006134969325153374,
+      "test\\mcp.ts": 0.006184064782363394,
+      "test\\plugin-config.ts": 0.006238951856088177,
+      "test\\repo.ts": 0.006177495284266765,
+      "test\\search.ts": 0.04090794965666338,
+      "test\\shim.ts": 0.006134969325153374,
+      "test\\smoke-all.ts": 0.04090794965666338,
+      "test\\smoke.ts": 0.04090794965666338,
+      "test\\vision.ts": 0.04090794965666338,
+      "src\\config.ts": 0.02251424980963833,
+      "src\\errors.ts": 0.4707491806661901,
+      "src\\format.ts": 0.04090794965666338,
+      "src\\github.ts": 0.008495234864437502,
+      "src\\http.ts": 0.028284042359179595,
+      "src\\image.ts": 0.018881953206265237,
+      "src\\mcp.ts": 0.023256647701256825,
+      "src\\plugin-config.ts": 0.07557694745723867,
+      "src\\plugin.ts": 0.006134969325153374,
+      "src\\reader.ts": 0.011695334541331481,
+      "src\\repo.ts": 0.017020043218671538,
+      "src\\search.ts": 0.008571878809391247,
+      "src\\vision.ts": 0.02023143087793356,
+      "scripts\\run-tests.mjs": 0.006134969325153374
+    },
+    "rankedSymbols": [
+      {
+        "file": "src\\errors.ts",
+        "ident": "ApiError",
+        "rank": 0.08162636974769996,
+        "line": 15,
+        "endLine": 22,
+        "decl": "class ApiError extends Error {"
+      },
+      {
+        "file": "src\\errors.ts",
+        "ident": "McpError",
+        "rank": 0.0802510077915004,
+        "line": 47,
+        "endLine": 54,
+        "decl": "class McpError extends Error {"
+      },
+      {
+        "file": "src\\errors.ts",
+        "ident": "AuthError",
+        "rank": 0.06954677972670317,
+        "line": 8,
+        "endLine": 13,
+        "decl": "class AuthError extends Error {"
+      },
+      {
+        "file": "src\\errors.ts",
+        "ident": "ValidationError",
+        "rank": 0.0688177583566267,
+        "line": 40,
+        "endLine": 45,
+        "decl": "class ValidationError extends Error {"
+      },
+      {
+        "file": "src\\errors.ts",
+        "ident": "TimeoutError",
+        "rank": 0.06703923564035655,
+        "line": 24,
+        "endLine": 31,
+        "decl": "class TimeoutError extends Error {"
+      },
+      {
+        "file": "src\\plugin-config.ts",
+        "ident": "PluginConfig",
+        "rank": 0.06155203324956875,
+        "line": 63,
+        "endLine": 70,
+        "decl": "interface PluginConfig {"
+      },
+      {
+        "file": "src\\errors.ts",
+        "ident": "McpTransportError",
+        "rank": 0.057232066174501856,
+        "line": 64,
+        "endLine": 69,
+        "decl": "class McpTransportError extends McpError {"
+      },
+      {
+        "file": "src\\errors.ts",
+        "ident": "isHttpStatusNonRetriable",
+        "rank": 0.04533377274618747,
+        "line": 105,
+        "endLine": 108,
+        "decl": "function isHttpStatusNonRetriable(status: number): boolean {"
+      },
+      {
+        "file": "src\\errors.ts",
+        "ident": "NetworkError",
+        "rank": 0.04367023714936418,
+        "line": 33,
+        "endLine": 38,
+        "decl": "class NetworkError extends Error {"
+      },
+      {
+        "file": "test\\smoke.ts",
+        "ident": "summarize",
+        "rank": 0.04090794965666338,
+        "line": 24,
+        "endLine": 33,
+        "decl": "function summarize(result: unknown): string {"
+      },
+      {
+        "file": "src\\errors.ts",
+        "ident": "isNonRetriable",
+        "rank": 0.026173465898392655,
+        "line": 81,
+        "endLine": 98,
+        "decl": "function isNonRetriable(error: unknown): boolean {"
+      },
+      {
+        "file": "src\\plugin-config.ts",
+        "ident": "SelectionResult",
+        "rank": 0.01847847126093854,
+        "line": 256,
+        "endLine": 260,
+        "decl": "interface SelectionResult {"
+      },
+      {
+        "file": "src\\config.ts",
+        "ident": "ZaiConfig",
+        "rank": 0.01730325341133299,
+        "line": 13,
+        "endLine": 26,
+        "decl": "interface ZaiConfig {"
+      },
+      {
+        "file": "src\\http.ts",
+        "ident": "ZaiHttpClient",
+        "rank": 0.015387286573274575,
+        "line": 31,
+        "endLine": 120,
+        "decl": "class ZaiHttpClient {"
+      },
+      {
+        "file": "test\\search.ts",
+        "ident": "webSearchCallResponse",
+        "rank": 0.013635983218887794,
+        "line": 22,
+        "endLine": 34,
+        "decl": "function webSearchCallResponse(results: unknown[]): Response {"
+      },
+      {
+        "file": "test\\search.ts",
+        "ident": "mockMcpSearch",
+        "rank": 0.013635983218887794,
+        "line": 40,
+        "endLine": 60,
+        "decl": "function mockMcpSearch(results: unknown[]) {"
+      },
+      {
+        "file": "test\\search.ts",
+        "ident": "readToolCall",
+        "rank": 0.013635983218887794,
+        "line": 63,
+        "endLine": 73,
+        "decl": "function readToolCall(mock: ReturnType<typeof mockFetch>): { name: string; args: Record<string, unknown> } {"
+      },
+      {
+        "file": "test\\smoke-all.ts",
+        "ident": "makeContext",
+        "rank": 0.013635983218887794,
+        "line": 26,
+        "endLine": 40,
+        "decl": "function makeContext(timeoutMs = 90_000) {"
+      },
+      {
+        "file": "test\\smoke-all.ts",
+        "ident": "ToolCase",
+        "rank": 0.013635983218887794,
+        "line": 42,
+        "endLine": 48,
+        "decl": "interface ToolCase {"
+      },
+      {
+        "file": "test\\smoke-all.ts",
+        "ident": "classify",
+        "rank": 0.013635983218887794,
+        "line": 140,
+        "endLine": 152,
+        "decl": "function classify(name: string, error: unknown): \"api_error\" | \"plugin_bug\" {"
+      },
+      {
+        "file": "src\\format.ts",
+        "ident": "truncate",
+        "rank": 0.010226987414165846,
+        "line": 14,
+        "endLine": 18,
+        "decl": "function truncate(text: string, max = MAX_OUTPUT_CHARS): string {"
+      },
+      {
+        "file": "src\\format.ts",
+        "ident": "WebSearchEntry",
+        "rank": 0.010226987414165846,
+        "line": 20,
+        "endLine": 26,
+        "decl": "interface WebSearchEntry {"
+      },
+      {
+        "file": "src\\format.ts",
+        "ident": "formatSearchResults",
+        "rank": 0.010226987414165846,
+        "line": 32,
+        "endLine": 50,
+        "decl": "function formatSearchResults(results: WebSearchEntry[]): ToolResult {"
+      },
+      {
+        "file": "src\\format.ts",
+        "ident": "titledOutput",
+        "rank": 0.010226987414165846,
+        "line": 53,
+        "endLine": 55,
+        "decl": "function titledOutput(title: string, output: string): ToolResult {"
+      },
+      {
+        "file": "test\\vision.ts",
+        "ident": "withTempPng",
+        "rank": 0.010226987414165846,
+        "line": 12,
+        "endLine": 19,
+        "decl": "function withTempPng(): { file: string; cleanup: () => void } {"
+      },
+      {
+        "file": "test\\vision.ts",
+        "ident": "ContentBlock",
+        "rank": 0.010226987414165846,
+        "line": 33,
+        "endLine": 38,
+        "decl": "interface ContentBlock {"
+      },
+      {
+        "file": "test\\vision.ts",
+        "ident": "blocksFromCall",
+        "rank": 0.010226987414165846,
+        "line": 41,
+        "endLine": 48,
+        "decl": "function blocksFromCall(mock: ReturnType<typeof mockFetch>): ContentBlock[] {"
+      },
+      {
+        "file": "test\\vision.ts",
+        "ident": "parsedBody",
+        "rank": 0.010226987414165846,
+        "line": 51,
+        "endLine": 55,
+        "decl": "function parsedBody(mock: ReturnType<typeof mockFetch>): Record<string, unknown> {"
+      },
+      {
+        "file": "src\\repo.ts",
+        "ident": "RepoMcpClientLike",
+        "rank": 0.009923011718409126,
+        "line": 57,
+        "endLine": 63,
+        "decl": "interface RepoMcpClientLike {"
+      },
+      {
+        "file": "src\\mcp.ts",
+        "ident": "McpHttpClient",
+        "rank": 0.008932493597257151,
+        "line": 80,
+        "endLine": 305,
+        "decl": "class McpHttpClient {"
+      },
+      {
+        "file": "src\\errors.ts",
+        "ident": "constructor",
+        "rank": 0.006924848171577673,
+        "line": 9,
+        "endLine": 12,
+        "decl": "constructor(message: string) {"
+      },
+      {
+        "file": "src\\errors.ts",
+        "ident": "constructor",
+        "rank": 0.006924848171577673,
+        "line": 17,
+        "endLine": 21,
+        "decl": "constructor(message: string, status: number) {"
+      },
+      {
+        "file": "src\\errors.ts",
+        "ident": "constructor",
+        "rank": 0.006924848171577673,
+        "line": 26,
+        "endLine": 30,
+        "decl": "constructor(timeoutMs: number) {"
+      },
+      {
+        "file": "src\\errors.ts",
+        "ident": "constructor",
+        "rank": 0.006924848171577673,
+        "line": 34,
+        "endLine": 37,
+        "decl": "constructor(message: string) {"
+      },
+      {
+        "file": "src\\errors.ts",
+        "ident": "constructor",
+        "rank": 0.006924848171577673,
+        "line": 41,
+        "endLine": 44,
+        "decl": "constructor(message: string) {"
+      },
+      {
+        "file": "src\\errors.ts",
+        "ident": "constructor",
+        "rank": 0.006924848171577673,
+        "line": 49,
+        "endLine": 53,
+        "decl": "constructor(message: string, code?: number) {"
+      },
+      {
+        "file": "src\\errors.ts",
+        "ident": "constructor",
+        "rank": 0.006924848171577673,
+        "line": 65,
+        "endLine": 68,
+        "decl": "constructor(message: string) {"
+      },
+      {
+        "file": "src\\http.ts",
+        "ident": "constructor",
+        "rank": 0.006924848171577673,
+        "line": 34,
+        "endLine": 36,
+        "decl": "constructor(config?: ZaiConfig) {"
+      },
+      {
+        "file": "src\\mcp.ts",
+        "ident": "constructor",
+        "rank": 0.006924848171577673,
+        "line": 92,
+        "endLine": 101,
+        "decl": "constructor(opts?: { endpoint?: string; config?: ZaiConfig }) {"
+      },
+      {
+        "file": "src\\vision.ts",
+        "ident": "TextBlock",
+        "rank": 0.006741113847105679,
+        "line": 30,
+        "endLine": 33,
+        "decl": "interface TextBlock {"
+      },
+      {
+        "file": "test\\harness.ts",
+        "ident": "TestFn",
+        "rank": 0.004545327739629266,
+        "line": 9,
+        "endLine": 9,
+        "decl": "type TestFn = () => Promise<void> | void"
+      },
+      {
+        "file": "test\\harness.ts",
+        "ident": "FetchCall",
+        "rank": 0.004545327739629266,
+        "line": 11,
+        "endLine": 14,
+        "decl": "interface FetchCall {"
+      },
+      {
+        "file": "test\\harness.ts",
+        "ident": "mockFetch",
+        "rank": 0.004545327739629266,
+        "line": 20,
+        "endLine": 45,
+        "decl": "function mockFetch(responses: Array<Response | (() => Response)>): {"
+      },
+      {
+        "file": "test\\harness.ts",
+        "ident": "jsonResponse",
+        "rank": 0.004545327739629266,
+        "line": 48,
+        "endLine": 59,
+        "decl": "function jsonResponse("
+      },
+      {
+        "file": "test\\harness.ts",
+        "ident": "textResponse",
+        "rank": 0.004545327739629266,
+        "line": 62,
+        "endLine": 70,
+        "decl": "function textResponse("
+      },
+      {
+        "file": "test\\harness.ts",
+        "ident": "TestResult",
+        "rank": 0.004545327739629266,
+        "line": 72,
+        "endLine": 76,
+        "decl": "interface TestResult {"
+      },
+      {
+        "file": "test\\harness.ts",
+        "ident": "runTests",
+        "rank": 0.004545327739629266,
+        "line": 78,
+        "endLine": 98,
+        "decl": "async function runTests(name: string, tests: Record<string, TestFn>): Promise<void> {"
+      },
+      {
+        "file": "test\\harness.ts",
+        "ident": "withEnv",
+        "rank": 0.004545327739629266,
+        "line": 101,
+        "endLine": 119,
+        "decl": "async function withEnv<T>("
+      },
+      {
+        "file": "test\\harness.ts",
+        "ident": "makeToolContext",
+        "rank": 0.004545327739629266,
+        "line": 129,
+        "endLine": 161,
+        "decl": "function makeToolContext("
+      },
+      {
+        "file": "src\\reader.ts",
+        "ident": "ReaderRequestBody",
+        "rank": 0.00388549320310016,
+        "line": 13,
+        "endLine": 22,
+        "decl": "interface ReaderRequestBody {"
+      },
+      {
+        "file": "src\\image.ts",
+        "ident": "AskInput",
+        "rank": 0.003701037517398809,
+        "line": 65,
+        "endLine": 70,
+        "decl": "interface AskInput {"
+      },
+      {
+        "file": "src\\image.ts",
+        "ident": "SourceContext",
+        "rank": 0.003701037517398809,
+        "line": 80,
+        "endLine": 83,
+        "decl": "interface SourceContext {"
+      },
+      {
+        "file": "src\\http.ts",
+        "ident": "RequestOptions",
+        "rank": 0.003567471994479864,
+        "line": 26,
+        "endLine": 29,
+        "decl": "interface RequestOptions {"
+      },
+      {
+        "file": "src\\reader.ts",
+        "ident": "execute",
+        "rank": 0.0026173465898392655,
+        "line": 61,
+        "endLine": 79,
+        "decl": "async execute(args, context) {"
+      },
+      {
+        "file": "src\\repo.ts",
+        "ident": "execute",
+        "rank": 0.0026173465898392655,
+        "line": 152,
+        "endLine": 195,
+        "decl": "async execute(args, context) {"
+      },
+      {
+        "file": "src\\repo.ts",
+        "ident": "execute",
+        "rank": 0.0026173465898392655,
+        "line": 215,
+        "endLine": 255,
+        "decl": "async execute(args, context) {"
+      },
+      {
+        "file": "src\\repo.ts",
+        "ident": "execute",
+        "rank": 0.0026173465898392655,
+        "line": 265,
+        "endLine": 284,
+        "decl": "async execute(args, context) {"
+      },
+      {
+        "file": "src\\search.ts",
+        "ident": "execute",
+        "rank": 0.0026173465898392655,
+        "line": 85,
+        "endLine": 105,
+        "decl": "async execute(args, context) {"
+      },
+      {
+        "file": "src\\vision.ts",
+        "ident": "execute",
+        "rank": 0.0026173465898392655,
+        "line": 109,
+        "endLine": 117,
+        "decl": "async execute(args, context) {"
+      },
+      {
+        "file": "src\\vision.ts",
+        "ident": "execute",
+        "rank": 0.0026173465898392655,
+        "line": 131,
+        "endLine": 142,
+        "decl": "async execute(args, context) {"
+      },
+      {
+        "file": "src\\vision.ts",
+        "ident": "execute",
+        "rank": 0.0026173465898392655,
+        "line": 156,
+        "endLine": 169,
+        "decl": "async execute(args, context) {"
+      },
+      {
+        "file": "src\\vision.ts",
+        "ident": "execute",
+        "rank": 0.0026173465898392655,
+        "line": 183,
+        "endLine": 194,
+        "decl": "async execute(args, context) {"
+      },
+      {
+        "file": "src\\vision.ts",
+        "ident": "execute",
+        "rank": 0.0026173465898392655,
+        "line": 208,
+        "endLine": 219,
+        "decl": "async execute(args, context) {"
+      },
+      {
+        "file": "src\\vision.ts",
+        "ident": "execute",
+        "rank": 0.0026173465898392655,
+        "line": 233,
+        "endLine": 244,
+        "decl": "async execute(args, context) {"
+      },
+      {
+        "file": "src\\vision.ts",
+        "ident": "execute",
+        "rank": 0.0026173465898392655,
+        "line": 255,
+        "endLine": 268,
+        "decl": "async execute(args, context) {"
+      },
+      {
+        "file": "src\\vision.ts",
+        "ident": "execute",
+        "rank": 0.0026173465898392655,
+        "line": 278,
+        "endLine": 286,
+        "decl": "async execute(args, context) {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "TreeNode",
+        "rank": 0.0024677693822667828,
+        "line": 358,
+        "endLine": 362,
+        "decl": "interface TreeNode {"
+      },
+      {
+        "file": "src\\mcp.ts",
+        "ident": "JsonRpcRequest",
+        "rank": 0.0019842746887594807,
+        "line": 26,
+        "endLine": 31,
+        "decl": "interface JsonRpcRequest {"
+      },
+      {
+        "file": "src\\mcp.ts",
+        "ident": "McpCallOptions",
+        "rank": 0.0019842746887594807,
+        "line": 48,
+        "endLine": 50,
+        "decl": "interface McpCallOptions {"
+      },
+      {
+        "file": "src\\config.ts",
+        "ident": "ZaiMode",
+        "rank": 0.0014529363482208599,
+        "line": 11,
+        "endLine": 11,
+        "decl": "type ZaiMode = \"ZAI\" | \"ZHIPU\""
+      },
+      {
+        "file": "src\\image.ts",
+        "ident": "AskFn",
+        "rank": 0.0003701037517398809,
+        "line": 72,
+        "endLine": 72,
+        "decl": "type AskFn = (input: AskInput) => Promise<void>"
+      },
+      {
+        "file": "src\\plugin-config.ts",
+        "ident": "loadPluginConfig",
+        "rank": 0.00018478471260938547,
+        "line": 88,
+        "endLine": 99,
+        "decl": "function loadPluginConfig(worktree?: string): PluginConfig {"
+      },
+      {
+        "file": "src\\plugin-config.ts",
+        "ident": "findFirst",
+        "rank": 0.00018478471260938547,
+        "line": 102,
+        "endLine": 108,
+        "decl": "function findFirst(dir: string): string {"
+      },
+      {
+        "file": "src\\plugin-config.ts",
+        "ident": "envOverridePath",
+        "rank": 0.00018478471260938547,
+        "line": 111,
+        "endLine": 114,
+        "decl": "function envOverridePath(): string | undefined {"
+      },
+      {
+        "file": "src\\plugin-config.ts",
+        "ident": "readConfigFile",
+        "rank": 0.00018478471260938547,
+        "line": 116,
+        "endLine": 138,
+        "decl": "function readConfigFile(path: string, scope: \"global\" | \"project\"): PluginConfig {"
+      },
+      {
+        "file": "src\\plugin-config.ts",
+        "ident": "stripJsoncComments",
+        "rank": 0.00018478471260938547,
+        "line": 145,
+        "endLine": 185,
+        "decl": "function stripJsoncComments(text: string): string {"
+      },
+      {
+        "file": "src\\plugin-config.ts",
+        "ident": "validateConfig",
+        "rank": 0.00018478471260938547,
+        "line": 187,
+        "endLine": 229,
+        "decl": "function validateConfig(raw: Record<string, unknown>, path: string, scope: \"global\" | \"project\"): PluginConfig {"
+      },
+      {
+        "file": "src\\plugin-config.ts",
+        "ident": "mergeConfigs",
+        "rank": 0.00018478471260938547,
+        "line": 231,
+        "endLine": 250,
+        "decl": "function mergeConfigs(global: PluginConfig, project: PluginConfig): PluginConfig {"
+      },
+      {
+        "file": "src\\plugin-config.ts",
+        "ident": "resolveNames",
+        "rank": 0.00018478471260938547,
+        "line": 266,
+        "endLine": 283,
+        "decl": "function resolveNames(entries: readonly string[]): { names: string[]; unknown: string[] } {"
+      },
+      {
+        "file": "src\\plugin-config.ts",
+        "ident": "selectTools",
+        "rank": 0.00018478471260938547,
+        "line": 290,
+        "endLine": 322,
+        "decl": "function selectTools(cfg: PluginConfig): SelectionResult {"
+      },
+      {
+        "file": "src\\config.ts",
+        "ident": "getApiKeyHelpUrl",
+        "rank": 0.00010273811444593888,
+        "line": 52,
+        "endLine": 54,
+        "decl": "function getApiKeyHelpUrl(): string {"
+      },
+      {
+        "file": "src\\config.ts",
+        "ident": "parseEnvInt",
+        "rank": 0.00010273811444593888,
+        "line": 56,
+        "endLine": 61,
+        "decl": "function parseEnvInt(name: string, fallback: number): number {"
+      },
+      {
+        "file": "src\\config.ts",
+        "ident": "parseEnvFloat",
+        "rank": 0.00010273811444593888,
+        "line": 63,
+        "endLine": 68,
+        "decl": "function parseEnvFloat(name: string, fallback: number): number {"
+      },
+      {
+        "file": "src\\config.ts",
+        "ident": "loadConfig",
+        "rank": 0.00010273811444593888,
+        "line": 77,
+        "endLine": 109,
+        "decl": "function loadConfig(): ZaiConfig {"
+      },
+      {
+        "file": "src\\config.ts",
+        "ident": "_resetConfigCacheForTests",
+        "rank": 0.00010273811444593888,
+        "line": 115,
+        "endLine": 117,
+        "decl": "function _resetConfigCacheForTests(): void {"
+      },
+      {
+        "file": "src\\search.ts",
+        "ident": "Recency",
+        "rank": 0.00008322212436302183,
+        "line": 20,
+        "endLine": 20,
+        "decl": "type Recency = \"oneDay\" | \"oneWeek\" | \"oneMonth\" | \"oneYear\" | \"noLimit\""
+      },
+      {
+        "file": "src\\search.ts",
+        "ident": "WebSearchResult",
+        "rank": 0.00008322212436302183,
+        "line": 23,
+        "endLine": 31,
+        "decl": "interface WebSearchResult {"
+      },
+      {
+        "file": "src\\search.ts",
+        "ident": "parseSearchResults",
+        "rank": 0.00008322212436302183,
+        "line": 38,
+        "endLine": 52,
+        "decl": "function parseSearchResults(text: string): WebSearchResult[] {"
+      },
+      {
+        "file": "test\\plugin-config.ts",
+        "ident": "withWorktree",
+        "rank": 0.00006116619466753116,
+        "line": 30,
+        "endLine": 41,
+        "decl": "function withWorktree(configContents?: string): {"
+      },
+      {
+        "file": "test\\plugin-config.ts",
+        "ident": "noGlobal",
+        "rank": 0.00006116619466753116,
+        "line": 44,
+        "endLine": 46,
+        "decl": "async function noGlobal<T>(fn: () => Promise<T> | T): Promise<T> {"
+      },
+      {
+        "file": "src\\reader.ts",
+        "ident": "ReaderResponse",
+        "rank": 0.000038854932031001596,
+        "line": 24,
+        "endLine": 34,
+        "decl": "interface ReaderResponse {"
+      },
+      {
+        "file": "src\\repo.ts",
+        "ident": "callTool",
+        "rank": 0.000037955469742757616,
+        "line": 58,
+        "endLine": 62,
+        "decl": "callTool("
+      },
+      {
+        "file": "src\\repo.ts",
+        "ident": "validateRepo",
+        "rank": 0.000037955469742757616,
+        "line": 29,
+        "endLine": 35,
+        "decl": "function validateRepo(repo: string): void {"
+      },
+      {
+        "file": "src\\repo.ts",
+        "ident": "normalizeDirPath",
+        "rank": 0.000037955469742757616,
+        "line": 37,
+        "endLine": 47,
+        "decl": "function normalizeDirPath(value?: string): string | undefined {"
+      },
+      {
+        "file": "src\\repo.ts",
+        "ident": "TreeSnapshot",
+        "rank": 0.000037955469742757616,
+        "line": 51,
+        "endLine": 54,
+        "decl": "interface TreeSnapshot {"
+      },
+      {
+        "file": "src\\repo.ts",
+        "ident": "extractStructureBlock",
+        "rank": 0.000037955469742757616,
+        "line": 65,
+        "endLine": 73,
+        "decl": "function extractStructureBlock(structure: string): string[] {"
+      },
+      {
+        "file": "src\\repo.ts",
+        "ident": "extractImmediateDirectories",
+        "rank": 0.000037955469742757616,
+        "line": 75,
+        "endLine": 95,
+        "decl": "function extractImmediateDirectories(structure: string, basePath: string): string[] {"
+      },
+      {
+        "file": "src\\repo.ts",
+        "ident": "collectTreeSnapshots",
+        "rank": 0.000037955469742757616,
+        "line": 97,
+        "endLine": 134,
+        "decl": "async function collectTreeSnapshots("
+      },
+      {
+        "file": "src\\http.ts",
+        "ident": "post",
+        "rank": 0.00003567471994479864,
+        "line": 43,
+        "endLine": 52,
+        "decl": "async post<T>(endpoint: string, body: unknown, options: RequestOptions = {}): Promise<T> {"
+      },
+      {
+        "file": "src\\http.ts",
+        "ident": "postOnce",
+        "rank": 0.00003567471994479864,
+        "line": 54,
+        "endLine": 119,
+        "decl": "private async postOnce<T>(url: string, body: unknown, outerSignal?: AbortSignal): Promise<T> {"
+      },
+      {
+        "file": "src\\http.ts",
+        "ident": "safeParseWrappedError",
+        "rank": 0.00003567471994479864,
+        "line": 123,
+        "endLine": 142,
+        "decl": "function safeParseWrappedError(text: string): { code: number; msg: string } | undefined {"
+      },
+      {
+        "file": "src\\http.ts",
+        "ident": "buildHttpError",
+        "rank": 0.00003567471994479864,
+        "line": 145,
+        "endLine": 186,
+        "decl": "function buildHttpError(bodyText: string, status: number): Error {"
+      },
+      {
+        "file": "src\\http.ts",
+        "ident": "withRetry",
+        "rank": 0.00003567471994479864,
+        "line": 192,
+        "endLine": 214,
+        "decl": "async function withRetry<T>("
+      },
+      {
+        "file": "test\\repo.ts",
+        "ident": "callTool",
+        "rank": 0.00002501527006670038,
+        "line": 104,
+        "endLine": 107,
+        "decl": "async callTool(name, args) {"
+      },
+      {
+        "file": "test\\repo.ts",
+        "ident": "callTool",
+        "rank": 0.00002501527006670038,
+        "line": 120,
+        "endLine": 126,
+        "decl": "async callTool(_name, args) {"
+      },
+      {
+        "file": "test\\repo.ts",
+        "ident": "callTool",
+        "rank": 0.00002501527006670038,
+        "line": 139,
+        "endLine": 141,
+        "decl": "async callTool() {"
+      },
+      {
+        "file": "test\\repo.ts",
+        "ident": "callTool",
+        "rank": 0.00002501527006670038,
+        "line": 152,
+        "endLine": 154,
+        "decl": "async callTool() {"
+      },
+      {
+        "file": "test\\repo.ts",
+        "ident": "callTool",
+        "rank": 0.00002501527006670038,
+        "line": 165,
+        "endLine": 169,
+        "decl": "async callTool(_name, args) {"
+      },
+      {
+        "file": "test\\repo.ts",
+        "ident": "callTool",
+        "rank": 0.00002501527006670038,
+        "line": 186,
+        "endLine": 188,
+        "decl": "async callTool() {"
+      },
+      {
+        "file": "test\\repo.ts",
+        "ident": "mcpNotIndexedResponses",
+        "rank": 0.00002501527006670038,
+        "line": 263,
+        "endLine": 279,
+        "decl": "function mcpNotIndexedResponses(toolCallId: number): Response[] {"
+      },
+      {
+        "file": "src\\mcp.ts",
+        "ident": "callTool",
+        "rank": 0.000019842746887594812,
+        "line": 116,
+        "endLine": 143,
+        "decl": "async callTool(name: string, args: Record<string, unknown>, options: McpCallOptions = {}): Promise<string> {"
+      },
+      {
+        "file": "src\\mcp.ts",
+        "ident": "JsonRpcResponse",
+        "rank": 0.000019842746887594812,
+        "line": 32,
+        "endLine": 37,
+        "decl": "interface JsonRpcResponse {"
+      },
+      {
+        "file": "src\\mcp.ts",
+        "ident": "McpToolResultContent",
+        "rank": 0.000019842746887594812,
+        "line": 38,
+        "endLine": 42,
+        "decl": "interface McpToolResultContent {"
+      },
+      {
+        "file": "src\\mcp.ts",
+        "ident": "McpToolResult",
+        "rank": 0.000019842746887594812,
+        "line": 43,
+        "endLine": 46,
+        "decl": "interface McpToolResult {"
+      },
+      {
+        "file": "src\\mcp.ts",
+        "ident": "getMcpClient",
+        "rank": 0.000019842746887594812,
+        "line": 66,
+        "endLine": 73,
+        "decl": "function getMcpClient(endpoint: string = MCP_ENDPOINTS.ZREAD): McpHttpClient {"
+      },
+      {
+        "file": "src\\mcp.ts",
+        "ident": "_resetMcpClientForTests",
+        "rank": 0.000019842746887594812,
+        "line": 76,
+        "endLine": 78,
+        "decl": "function _resetMcpClientForTests(): void {"
+      },
+      {
+        "file": "src\\mcp.ts",
+        "ident": "resetSession",
+        "rank": 0.000019842746887594812,
+        "line": 146,
+        "endLine": 149,
+        "decl": "resetSession(): void {"
+      },
+      {
+        "file": "src\\mcp.ts",
+        "ident": "ensureInitialized",
+        "rank": 0.000019842746887594812,
+        "line": 151,
+        "endLine": 162,
+        "decl": "private async ensureInitialized(signal?: AbortSignal): Promise<void> {"
+      },
+      {
+        "file": "src\\mcp.ts",
+        "ident": "doInitialize",
+        "rank": 0.000019842746887594812,
+        "line": 164,
+        "endLine": 189,
+        "decl": "private async doInitialize(signal?: AbortSignal): Promise<void> {"
+      },
+      {
+        "file": "src\\mcp.ts",
+        "ident": "sendRequest",
+        "rank": 0.000019842746887594812,
+        "line": 191,
+        "endLine": 194,
+        "decl": "private async sendRequest<T>(method: string, params: unknown, signal?: AbortSignal): Promise<T> {"
+      },
+      {
+        "file": "src\\mcp.ts",
+        "ident": "sendRaw",
+        "rank": 0.000019842746887594812,
+        "line": 203,
+        "endLine": 304,
+        "decl": "private async sendRaw<T>("
+      },
+      {
+        "file": "src\\mcp.ts",
+        "ident": "findFirstJsonRpcEventInText",
+        "rank": 0.000019842746887594812,
+        "line": 315,
+        "endLine": 328,
+        "decl": "function findFirstJsonRpcEventInText(text: string, expectedId: number | undefined): JsonRpcResponse | undefined {"
+      },
+      {
+        "file": "src\\mcp.ts",
+        "ident": "parseSseEvent",
+        "rank": 0.000019842746887594812,
+        "line": 331,
+        "endLine": 343,
+        "decl": "function parseSseEvent(raw: string): JsonRpcResponse | undefined {"
+      },
+      {
+        "file": "src\\mcp.ts",
+        "ident": "safeParseJsonRpc",
+        "rank": 0.000019842746887594812,
+        "line": 345,
+        "endLine": 355,
+        "decl": "function safeParseJsonRpc(text: string): JsonRpcResponse | undefined {"
+      },
+      {
+        "file": "src\\mcp.ts",
+        "ident": "extractEmbeddedMessage",
+        "rank": 0.000019842746887594812,
+        "line": 362,
+        "endLine": 380,
+        "decl": "function extractEmbeddedMessage(text: string): string | undefined {"
+      },
+      {
+        "file": "src\\mcp.ts",
+        "ident": "buildTransportError",
+        "rank": 0.000019842746887594812,
+        "line": 388,
+        "endLine": 399,
+        "decl": "function buildTransportError(bodyText: string, status: number): McpTransportError {"
+      },
+      {
+        "file": "test\\mcp.ts",
+        "ident": "CapturedRequest",
+        "rank": 0.000014439840355888231,
+        "line": 21,
+        "endLine": 26,
+        "decl": "interface CapturedRequest {"
+      },
+      {
+        "file": "test\\mcp.ts",
+        "ident": "parseRequests",
+        "rank": 0.000014439840355888231,
+        "line": 28,
+        "endLine": 30,
+        "decl": "function parseRequests(mock: ReturnType<typeof mockFetch>): CapturedRequest[] {"
+      },
+      {
+        "file": "test\\mcp.ts",
+        "ident": "sseResponse",
+        "rank": 0.000014439840355888231,
+        "line": 33,
+        "endLine": 38,
+        "decl": "function sseResponse(payload: unknown, headers: Record<string, string> = {}): Response {"
+      },
+      {
+        "file": "test\\mcp.ts",
+        "ident": "sseMultiResponse",
+        "rank": 0.000014439840355888231,
+        "line": 41,
+        "endLine": 48,
+        "decl": "function sseMultiResponse(events: unknown[]): Response {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "parseEnvInt",
+        "rank": 0.000011036200183082381,
+        "line": 32,
+        "endLine": 37,
+        "decl": "function parseEnvInt(name: string, fallback: number): number {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "getGithubTokenAsync",
+        "rank": 0.000011036200183082381,
+        "line": 49,
+        "endLine": 53,
+        "decl": "async function getGithubTokenAsync(): Promise<string | undefined> {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "hasGithubTokenAsync",
+        "rank": 0.000011036200183082381,
+        "line": 56,
+        "endLine": 58,
+        "decl": "async function hasGithubTokenAsync(): Promise<boolean> {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "resolveGhCliToken",
+        "rank": 0.000011036200183082381,
+        "line": 67,
+        "endLine": 77,
+        "decl": "async function resolveGhCliToken(): Promise<string | undefined> {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "ghCliTokenProvider",
+        "rank": 0.000011036200183082381,
+        "line": 84,
+        "endLine": 91,
+        "decl": "async function ghCliTokenProvider(): Promise<string | undefined> {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "_setGhTokenProviderForTests",
+        "rank": 0.000011036200183082381,
+        "line": 97,
+        "endLine": 103,
+        "decl": "function _setGhTokenProviderForTests("
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "findGhBinary",
+        "rank": 0.000011036200183082381,
+        "line": 110,
+        "endLine": 120,
+        "decl": "function findGhBinary(): string | undefined {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "SpawnResult",
+        "rank": 0.000011036200183082381,
+        "line": 122,
+        "endLine": 128,
+        "decl": "interface SpawnResult {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "runSpawn",
+        "rank": 0.000011036200183082381,
+        "line": 131,
+        "endLine": 172,
+        "decl": "function runSpawn(cmd: string, args: string[], timeoutMs: number): Promise<SpawnResult> {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "coreFetch",
+        "rank": 0.000011036200183082381,
+        "line": 182,
+        "endLine": 217,
+        "decl": "async function coreFetch(url: string, signal?: AbortSignal): Promise<Response> {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "parseGithubMessage",
+        "rank": 0.000011036200183082381,
+        "line": 220,
+        "endLine": 231,
+        "decl": "function parseGithubMessage(body: string): string {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "buildGithubError",
+        "rank": 0.000011036200183082381,
+        "line": 234,
+        "endLine": 259,
+        "decl": "async function buildGithubError(body: string, status: number, headers: Headers): Promise<Error> {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "githubFetchText",
+        "rank": 0.000011036200183082381,
+        "line": 261,
+        "endLine": 266,
+        "decl": "async function githubFetchText(url: string, signal?: AbortSignal): Promise<string> {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "githubFetchJson",
+        "rank": 0.000011036200183082381,
+        "line": 268,
+        "endLine": 277,
+        "decl": "async function githubFetchJson<T>(url: string, signal?: AbortSignal): Promise<T> {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "encodePath",
+        "rank": 0.000011036200183082381,
+        "line": 280,
+        "endLine": 285,
+        "decl": "function encodePath(path: string): string {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "githubReadFile",
+        "rank": 0.000011036200183082381,
+        "line": 293,
+        "endLine": 296,
+        "decl": "async function githubReadFile(repo: string, path: string, signal?: AbortSignal): Promise<string> {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "GithubTreeEntry",
+        "rank": 0.000011036200183082381,
+        "line": 298,
+        "endLine": 301,
+        "decl": "interface GithubTreeEntry {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "GithubTree",
+        "rank": 0.000011036200183082381,
+        "line": 302,
+        "endLine": 306,
+        "decl": "interface GithubTree {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "githubListTree",
+        "rank": 0.000011036200183082381,
+        "line": 313,
+        "endLine": 317,
+        "decl": "async function githubListTree(repo: string, signal?: AbortSignal): Promise<GithubTree> {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "GithubCodeMatch",
+        "rank": 0.000011036200183082381,
+        "line": 319,
+        "endLine": 323,
+        "decl": "interface GithubCodeMatch {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "githubCodeSearch",
+        "rank": 0.000011036200183082381,
+        "line": 334,
+        "endLine": 354,
+        "decl": "async function githubCodeSearch("
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "makeNode",
+        "rank": 0.000011036200183082381,
+        "line": 364,
+        "endLine": 366,
+        "decl": "function makeNode(name: string, dir: boolean): TreeNode {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "compareNodes",
+        "rank": 0.000011036200183082381,
+        "line": 369,
+        "endLine": 372,
+        "decl": "function compareNodes(a: TreeNode, b: TreeNode): number {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "insertNode",
+        "rank": 0.000011036200183082381,
+        "line": 375,
+        "endLine": 391,
+        "decl": "function insertNode(root: TreeNode, segments: string[], isDir: boolean): void {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "renderNode",
+        "rank": 0.000011036200183082381,
+        "line": 393,
+        "endLine": 404,
+        "decl": "function renderNode(node: TreeNode, prefix: string, lines: string[]): void {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "renderAsciiTree",
+        "rank": 0.000011036200183082381,
+        "line": 417,
+        "endLine": 444,
+        "decl": "function renderAsciiTree(entries: GithubTreeEntry[], basePath: string, depth: number): string {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "isRepoNotIndexedError",
+        "rank": 0.000011036200183082381,
+        "line": 454,
+        "endLine": 464,
+        "decl": "function isRepoNotIndexedError(error: unknown): boolean {"
+      },
+      {
+        "file": "src\\github.ts",
+        "ident": "shouldFallbackToGithub",
+        "rank": 0.000011036200183082381,
+        "line": 478,
+        "endLine": 480,
+        "decl": "function shouldFallbackToGithub(error: unknown): boolean {"
+      },
+      {
+        "file": "src\\vision.ts",
+        "ident": "ContentBlock",
+        "rank": 0.0000013482227694211356,
+        "line": 34,
+        "endLine": 34,
+        "decl": "type ContentBlock = ImageUrlBlock | VideoUrlBlock | TextBlock"
+      },
+      {
+        "file": "src\\vision.ts",
+        "ident": "ImageUrlBlock",
+        "rank": 0.0000013482227694211356,
+        "line": 22,
+        "endLine": 25,
+        "decl": "interface ImageUrlBlock {"
+      },
+      {
+        "file": "src\\vision.ts",
+        "ident": "VideoUrlBlock",
+        "rank": 0.0000013482227694211356,
+        "line": 26,
+        "endLine": 29,
+        "decl": "interface VideoUrlBlock {"
+      },
+      {
+        "file": "src\\vision.ts",
+        "ident": "ChatResponse",
+        "rank": 0.0000013482227694211356,
+        "line": 36,
+        "endLine": 42,
+        "decl": "interface ChatResponse {"
+      },
+      {
+        "file": "src\\vision.ts",
+        "ident": "callVision",
+        "rank": 0.0000013482227694211356,
+        "line": 63,
+        "endLine": 84,
+        "decl": "async function callVision("
+      },
+      {
+        "file": "src\\vision.ts",
+        "ident": "buildTextBlock",
+        "rank": 0.0000013482227694211356,
+        "line": 87,
+        "endLine": 92,
+        "decl": "function buildTextBlock(prompt: string, hints: Record<string, string | undefined>): TextBlock {"
+      },
+      {
+        "file": "src\\image.ts",
+        "ident": "isUrl",
+        "rank": 7.402075034797618e-7,
+        "line": 56,
+        "endLine": 58,
+        "decl": "function isUrl(source: string): boolean {"
+      },
+      {
+        "file": "src\\image.ts",
+        "ident": "resolveImageSource",
+        "rank": 7.402075034797618e-7,
+        "line": 94,
+        "endLine": 108,
+        "decl": "async function resolveImageSource("
+      },
+      {
+        "file": "src\\image.ts",
+        "ident": "resolveVideoSource",
+        "rank": 7.402075034797618e-7,
+        "line": 113,
+        "endLine": 127,
+        "decl": "async function resolveVideoSource("
+      },
+      {
+        "file": "src\\image.ts",
+        "ident": "toSourceContext",
+        "rank": 7.402075034797618e-7,
+        "line": 130,
+        "endLine": 133,
+        "decl": "function toSourceContext(context?: SourceContext | string): SourceContext {"
+      },
+      {
+        "file": "src\\image.ts",
+        "ident": "LoadedFile",
+        "rank": 7.402075034797618e-7,
+        "line": 135,
+        "endLine": 139,
+        "decl": "interface LoadedFile {"
+      },
+      {
+        "file": "src\\image.ts",
+        "ident": "loadAndValidate",
+        "rank": 7.402075034797618e-7,
+        "line": 146,
+        "endLine": 206,
+        "decl": "async function loadAndValidate("
+      },
+      {
+        "file": "src\\image.ts",
+        "ident": "assertExternalDirectory",
+        "rank": 7.402075034797618e-7,
+        "line": 216,
+        "endLine": 245,
+        "decl": "async function assertExternalDirectory(args: {"
+      },
+      {
+        "file": "src\\image.ts",
+        "ident": "realpathSafe",
+        "rank": 7.402075034797618e-7,
+        "line": 247,
+        "endLine": 260,
+        "decl": "function realpathSafe(p: string, original: string): string {"
+      },
+      {
+        "file": "src\\image.ts",
+        "ident": "validateMagicBytes",
+        "rank": 7.402075034797618e-7,
+        "line": 262,
+        "endLine": 273,
+        "decl": "function validateMagicBytes(buffer: Buffer, ext: string, original: string): void {"
+      }
+    ],
+    "mentionedIdents": [
+      "resolveImageSource",
+      "assertExternalDirectory",
+      "toSourceContext"
+    ]
+  },
+  "scopes": [
+    {
+      "scopeKey": "{\"paths\":[\"src/image.ts\",\"src/vision.ts\"],\"globs\":[]}",
+      "effectiveScope": {
+        "paths": [
+          "src/image.ts",
+          "src/vision.ts"
+        ],
+        "globs": []
+      },
+      "seedEntries": [
+        {
+          "file": "src/image.ts",
+          "weight": 1,
+          "source": "scope-path"
+        },
+        {
+          "file": "src/vision.ts",
+          "weight": 1,
+          "source": "scope-path"
+        }
+      ],
+      "rankSnapshot": {
+        "fileScores": {
+          "test\\github.ts": 59.9070478491457,
+          "test\\harness.ts": 90.89999999999999,
+          "test\\http.ts": 44.64101615137754,
+          "test\\mcp.ts": 82.82640687119284,
+          "test\\plugin-config.ts": 30.2,
+          "test\\repo.ts": 44.694897427831776,
+          "test\\search.ts": 30.300000000000004,
+          "test\\shim.ts": 0,
+          "test\\smoke-all.ts": 30.300000000000004,
+          "test\\smoke.ts": 10.1,
+          "test\\vision.ts": 40.4,
+          "src\\config.ts": 3627.5491321727777,
+          "src\\errors.ts": 248433.27310557573,
+          "src\\format.ts": 40.4,
+          "src\\github.ts": 2593.0440627783096,
+          "src\\http.ts": 55857.95989801934,
+          "src\\image.ts": 107640.8999999999,
+          "src\\mcp.ts": 8198.634159921985,
+          "src\\plugin-config.ts": 5130.900000000001,
+          "src\\plugin.ts": 0,
+          "src\\reader.ts": 1140.1,
+          "src\\repo.ts": 3664.3318784069093,
+          "src\\search.ts": 140.30000000000004,
+          "src\\vision.ts": 51660.600000000006,
+          "scripts\\run-tests.mjs": 0
+        },
+        "scoreSource": "heuristic",
+        "builtAt": "2026-08-27T20:38:47.141Z"
+      },
+      "refreshState": {
+        "stale": true,
+        "lastRefreshAt": "2026-08-27T20:38:47.141Z",
+        "lastInvalidatedAt": "2026-08-27T21:01:24.701Z"
+      }
+    }
+  ],
+  "nextEpoch": 0
+}

@@ -127,6 +127,8 @@ runs rather than blocking opencode startup.
 | `ZAI_MCP_RETRY_BASE_MS` | `500` | Backoff base |
 | `ZAI_MCP_RETRY_MAX_MS` | `8000` | Backoff cap |
 | `ZAI_MCP_RETRY_JITTER_MS` | `250` | Backoff jitter |
+| `GITHUB_TOKEN` (or `GH_TOKEN`) | — | Optional. Authenticates the repo-tool GitHub fallback (raises the rate limit 60→5000/hr and enables `zai_repo_search` code search). If unset, the plugin falls back to the `gh` CLI (`gh auth token`), so `gh auth login` is usually enough. |
+| `ZAI_GITHUB_TIMEOUT_MS` | `30000` | Per-request timeout for the GitHub fallback |
 
 PowerShell:
 
@@ -153,7 +155,8 @@ src/
 ├── vision.ts    ← 8 vision tools + callVision helper
 ├── search.ts    ← zai_search_web
 ├── reader.ts    ← zai_read_page
-├── repo.ts      ← 3 repo tools (uses McpHttpClient)
+├── repo.ts      ← 3 repo tools (ZRead via McpHttpClient, with GitHub fallback)
+├── github.ts    ← GitHub raw/git-trees/code-search fallback for the repo tools
 ├── image.ts     ← local file → base64 data URL; URL passthrough
 ├── format.ts    ← search-result markdown formatter, truncation
 └── errors.ts    ← AuthError, ApiError, TimeoutError, NetworkError, ValidationError, McpError
@@ -166,12 +169,25 @@ plugin calls them directly with `fetch`. The repo tools have no REST
 equivalent — they speak MCP-over-HTTP (JSON-RPC 2.0 with the Streamable HTTP
 transport) directly to `https://api.z.ai/api/mcp/zread/mcp`.
 
+**Repo-tool GitHub fallback.** ZRead only knows repos it has crawled; for any
+other public repo it returns `code 1001 "repo not found"` (or, occasionally,
+an empty/garbled body). When that happens, the repo tools transparently
+re-serve the request from GitHub's public APIs (`raw.githubusercontent.com`
+for `read_file`, `git/trees?recursive=1` for `tree`, rendered to the same
+ASCII-tree format) — **no token required**. `zai_repo_search` can't fall back
+tokenless (GitHub code search needs auth), so it authenticates via a token
+resolved from `GITHUB_TOKEN` → `GH_TOKEN` → **the `gh` CLI (`gh auth token`)**
+— if any of those is available it runs GitHub code search, otherwise it
+returns guidance pointing at `zai_repo_tree`/`zai_repo_read_file`. A token
+(again, env var or `gh`) also lifts the unauthenticated 60 req/hr limit to
+5000/hr for all three tools.
+
 ## Development
 
 ```bash
 npm install
 npm run typecheck     # tsc --noEmit
-npm test              # 40 unit tests (no API key needed; mocks fetch)
+npm test              # 60+ unit tests (no API key needed; mocks fetch)
 npm run test:smoke    # 4 live API calls (requires Z_AI_API_KEY)
 npm run build         # emit dist/ for publishing
 ```

@@ -18,7 +18,7 @@
  */
 
 import { getApiKeyHelpUrl, loadConfig, MCP_ENDPOINTS, type ZaiConfig } from "./config.js"
-import { AuthError, McpError, NetworkError, TimeoutError } from "./errors.js"
+import { AuthError, McpError, McpTransportError, NetworkError, TimeoutError } from "./errors.js"
 import { withRetry } from "./http.js"
 
 const MCP_PROTOCOL_VERSION = "2025-03-26"
@@ -256,21 +256,22 @@ export class McpHttpClient {
     }
 
     try {
+      // Always read the full body as text first. This lets us inspect it on
+      // failure (the server's error message is often in a body that isn't a
+      // valid JSON-RPC envelope) and avoids stream chunk-boundary edge cases
+      // in the SSE parser. ZRead responses are tiny (single event), so holding
+      // them in memory is a non-issue.
+      const bodyText = await response.text()
       const contentType = response.headers.get("Content-Type") || ""
       let envelope: JsonRpcResponse | undefined
       if (contentType.includes("text/event-stream")) {
-        envelope = await readFirstJsonRpcEvent(response, expectedId, signal)
-      } else if (contentType.includes("application/json")) {
-        const text = await response.text()
-        envelope = safeParseJsonRpc(text)
+        envelope = findFirstJsonRpcEventInText(bodyText, expectedId)
       } else {
-        // Server returned a non-MIME-typed body; try to parse as JSON anyway.
-        const text = await response.text()
-        envelope = safeParseJsonRpc(text)
+        envelope = safeParseJsonRpc(bodyText)
       }
 
       if (!response.ok) {
-        const msg = envelope?.error?.message ?? `HTTP ${response.status}`
+        const msg = envelope?.error?.message ?? extractEmbeddedMessage(bodyText) ?? `HTTP ${response.status}`
         if (response.status === 401 || response.status === 403) {
           throw new AuthError(
             `Z.AI MCP authentication failed (${response.status}): ${msg}\nGet a key at ${getApiKeyHelpUrl()}.`,
@@ -280,7 +281,10 @@ export class McpHttpClient {
       }
 
       if (!envelope) {
-        throw new McpError(`MCP response was empty or unparseable (HTTP ${response.status})`)
+        // The server returned 2xx but no usable JSON-RPC envelope. Surface the
+        // raw body (and any embedded error message) so callers can react —
+        // notably the repo tools, which fall back to GitHub when this happens.
+        throw buildTransportError(bodyText, response.status)
       }
       if (envelope.error) {
         throw new McpError(envelope.error.message, envelope.error.code)
@@ -296,68 +300,32 @@ export class McpHttpClient {
     } finally {
       clearTimeout(timeoutId)
       if (signal) signal.removeEventListener("abort", onOuterAbort)
-      // Drain or cancel any unread body so the underlying socket returns to
-      // the keep-alive pool (otherwise long sessions leak TCP connections).
-      await response.body?.cancel().catch(() => {})
+      // Body already consumed via .text(); nothing to drain.
     }
   }
 }
 
 /**
- * Read an SSE stream to completion and return the first JSON-RPC envelope
- * whose `id` matches `expectedId` (or the first envelope if `expectedId`
- * is undefined). Honors the outer abort signal.
+ * Scan a complete SSE response body (text) and return the first JSON-RPC
+ * envelope whose `id` matches `expectedId` (or the first envelope if
+ * `expectedId` is undefined). Operates on the full text rather than a chunk
+ * stream so it's immune to chunk-boundary splitting and handles bodies with
+ * no trailing `\n\n` terminator (a server may keep the stream open after the
+ * last event).
  */
-async function readFirstJsonRpcEvent(
-  response: Response,
-  expectedId: number | undefined,
-  outerSignal?: AbortSignal,
-): Promise<JsonRpcResponse | undefined> {
-  if (!response.body) return undefined
-  const reader = response.body.getReader()
-  const decoder = new TextDecoder()
-  let buffer = ""
-
-  try {
-    while (true) {
-      if (outerSignal?.aborted) throw new TimeoutError(0)
-      const { done, value } = await reader.read()
-      if (done) break
-      buffer += decoder.decode(value, { stream: true })
-
-      // SSE events are separated by a blank line (`\n\n`).
-      let sepIndex: number
-      while ((sepIndex = buffer.indexOf("\n\n")) !== -1) {
-        const rawEvent = buffer.slice(0, sepIndex)
-        buffer = buffer.slice(sepIndex + 2)
-        const candidate = parseSseEvent(rawEvent)
-        if (!candidate) continue
-        // When we have an expected id, we are waiting for a *response* —
-        // skip notifications (no id) and responses with a different id.
-        if (expectedId !== undefined) {
-          if (candidate.id === undefined) continue
-          if (candidate.id !== expectedId) continue
-        }
-        return candidate
-      }
+function findFirstJsonRpcEventInText(text: string, expectedId: number | undefined): JsonRpcResponse | undefined {
+  for (const rawEvent of text.split(/\n\n+/)) {
+    if (!rawEvent.trim()) continue
+    const candidate = parseSseEvent(rawEvent)
+    if (!candidate) continue
+    if (expectedId !== undefined) {
+      // Waiting for a response — skip notifications (no id) and mismatched ids.
+      if (candidate.id === undefined) continue
+      if (candidate.id !== expectedId) continue
     }
-    // Stream ended without a match; try a final flush of the trailing buffer.
-    if (buffer.trim()) {
-      const candidate = parseSseEvent(buffer)
-      // Apply the same id filter as the main loop so a truncated non-matching
-      // event isn't returned by mistake.
-      if (
-        candidate &&
-        (expectedId === undefined ||
-          (candidate.id !== undefined && candidate.id === expectedId))
-      ) {
-        return candidate
-      }
-    }
-    return undefined
-  } finally {
-    reader.releaseLock()
+    return candidate
   }
+  return undefined
 }
 
 /** Parse one raw SSE event (possibly multi-line `data:` blocks) into JSON-RPC. */
@@ -385,4 +353,48 @@ function safeParseJsonRpc(text: string): JsonRpcResponse | undefined {
   } catch {
     return undefined
   }
+}
+
+/**
+ * Dig a human-readable message out of a non-JSON-RPC error body. Handles the
+ * Z.AI gateway shape `{"error":{"code":..., "message":"..."}}` and plain
+ * `{message|msg}`/`{code,msg}` objects. Returns undefined for non-JSON.
+ */
+function extractEmbeddedMessage(text: string): string | undefined {
+  const trimmed = text.trim()
+  if (!trimmed) return undefined
+  try {
+    const j = JSON.parse(trimmed) as unknown
+    if (!j || typeof j !== "object" || Array.isArray(j)) return undefined
+    const o = j as Record<string, unknown>
+    const err = o.error
+    if (err && typeof err === "object" && !Array.isArray(err)) {
+      const m = (err as Record<string, unknown>).message
+      if (typeof m === "string") return m
+    }
+    if (typeof o.message === "string") return o.message
+    if (typeof o.msg === "string") return o.msg
+  } catch {
+    /* not JSON */
+  }
+  return undefined
+}
+
+/**
+ * Build the error thrown when a 2xx response has no usable JSON-RPC envelope.
+ * Includes the raw body (truncated) and any embedded server message, instead
+ * of the old opaque "empty or unparseable" — so callers (the repo-tool
+ * GitHub fallback) and the user can see what ZRead actually returned.
+ */
+function buildTransportError(bodyText: string, status: number): McpTransportError {
+  const trimmed = bodyText.trim()
+  if (!trimmed) {
+    return new McpTransportError(`MCP response body was empty (HTTP ${status})`)
+  }
+  const serverMsg = extractEmbeddedMessage(trimmed)
+  const snippet = trimmed.length > 500 ? `${trimmed.slice(0, 500)}…[${trimmed.length - 500} more chars]` : trimmed
+  const prefix = `MCP response was not a valid JSON-RPC envelope (HTTP ${status})`
+  return new McpTransportError(
+    serverMsg ? `${prefix}. Server reported: ${serverMsg}. Body: ${snippet}` : `${prefix}. Body: ${snippet}`,
+  )
 }

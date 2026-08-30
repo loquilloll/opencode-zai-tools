@@ -6,7 +6,7 @@
  */
 
 import { _resetConfigCacheForTests } from "../src/config.js"
-import { AuthError, McpError } from "../src/errors.js"
+import { AuthError, McpError, McpTransportError } from "../src/errors.js"
 import { McpHttpClient } from "../src/mcp.js"
 import { assert, jsonResponse, mockFetch, runTests, textResponse, withEnv } from "./harness.js"
 
@@ -446,6 +446,106 @@ await runTests("mcp", {
         )
         // Single tools/call attempt — no retry.
         assert.equal(mock.calls.length, 3)
+      } finally {
+        mock.restore()
+      }
+    })
+  },
+})
+
+await runTests("mcp — transport errors (empty / non-envelope body)", {
+  "2xx with non-JSON-RPC gateway body throws McpTransportError that carries the body": async () => {
+    _resetConfigCacheForTests()
+    await withEnv({ ...TEST_ENV, ZAI_MCP_RETRY_COUNT: "0" }, async () => {
+      // ZRead's gateway sometimes returns the error WITHOUT jsonrpc framing:
+      // {"error":{"code":"1210","message":"{code:1001,...}"}}
+      const gatewayBody = JSON.stringify({
+        error: { code: "1210", message: '{"code":1001,"msg":"target not found, error: repo not found"}' },
+      })
+      const mock = mockFetch([
+        jsonResponse({ jsonrpc: "2.0", id: 1, result: {} }, { headers: { "Mcp-Session-Id": "s" } }),
+        new Response(null, { status: 202 }),
+        textResponse(gatewayBody, { headers: { "Content-Type": "application/json" } }),
+      ])
+      try {
+        const client = new McpHttpClient()
+        await assert.rejects(
+          () => client.callTool("search_doc", { repo_name: "x/y", query: "q" }),
+          (err: unknown) => {
+            if (!(err instanceof McpTransportError)) return false
+            // The extracted server message AND the raw body must be present so
+            // callers (isRepoNotIndexedError) can pattern-match "target not found".
+            return /target not found/.test(err.message) && /1210/.test(err.message)
+          },
+        )
+      } finally {
+        mock.restore()
+      }
+    })
+  },
+
+  "2xx with empty body throws McpTransportError mentioning empty": async () => {
+    _resetConfigCacheForTests()
+    await withEnv({ ...TEST_ENV, ZAI_MCP_RETRY_COUNT: "0" }, async () => {
+      const mock = mockFetch([
+        jsonResponse({ jsonrpc: "2.0", id: 1, result: {} }, { headers: { "Mcp-Session-Id": "s" } }),
+        new Response(null, { status: 202 }),
+        new Response("", { status: 200, headers: { "Content-Type": "text/event-stream" } }),
+      ])
+      try {
+        const client = new McpHttpClient()
+        await assert.rejects(
+          () => client.callTool("read_file", { repo_name: "a/b", file_path: "x" }),
+          (err: unknown) => err instanceof McpTransportError && /empty/i.test(err.message),
+        )
+      } finally {
+        mock.restore()
+      }
+    })
+  },
+
+  "McpTransportError is retried (transient) and succeeds on retry": async () => {
+    _resetConfigCacheForTests()
+    await withEnv(TEST_ENV, async () => {
+      const mock = mockFetch([
+        jsonResponse({ jsonrpc: "2.0", id: 1, result: {} }, { headers: { "Mcp-Session-Id": "s" } }),
+        new Response(null, { status: 202 }),
+        // First tools/call: empty 200 body → McpTransportError (retriable)
+        new Response("", { status: 200, headers: { "Content-Type": "text/event-stream" } }),
+        // Retry: success
+        jsonResponse({ jsonrpc: "2.0", id: 3, result: { content: [{ type: "text", text: "recovered" }] } }),
+      ])
+      try {
+        const client = new McpHttpClient()
+        const out = await client.callTool("read_file", { repo_name: "a/b", file_path: "x" })
+        assert.equal(out, "recovered")
+        // init + notification + 2 tools/call attempts = 4 calls
+        assert.equal(mock.calls.length, 4)
+      } finally {
+        mock.restore()
+      }
+    })
+  },
+
+  "SSE event with no trailing blank-line terminator still parses": async () => {
+    _resetConfigCacheForTests()
+    await withEnv(TEST_ENV, async () => {
+      // Server sends the event and ends the stream WITHOUT the final \n\n
+      // (a long-lived SSE connection that we read to EOF via .text()).
+      const body = `event: message\ndata: ${JSON.stringify({
+        jsonrpc: "2.0",
+        id: 2,
+        result: { content: [{ type: "text", text: "ok" }] },
+      })}`
+      const mock = mockFetch([
+        jsonResponse({ jsonrpc: "2.0", id: 1, result: {} }, { headers: { "Mcp-Session-Id": "s" } }),
+        new Response(null, { status: 202 }),
+        textResponse(body, { headers: { "Content-Type": "text/event-stream" } }),
+      ])
+      try {
+        const client = new McpHttpClient()
+        const out = await client.callTool("read_file", { repo_name: "a/b", file_path: "x" })
+        assert.equal(out, "ok")
       } finally {
         mock.restore()
       }

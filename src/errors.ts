@@ -55,6 +55,21 @@ export class McpError extends Error {
 }
 
 /**
+ * The MCP server returned an HTTP response that wasn't a usable JSON-RPC
+ * envelope (empty body, malformed JSON, or a gateway-style error without
+ * `jsonrpc:"2.0"` framing). Distinct from `McpError` so callers can treat it
+ * as a transient transport hiccup — retriable, and a trigger for the repo
+ * tools' GitHub fallback (ZRead sometimes returns a garbled/empty body for
+ * repos it hasn't indexed instead of the clean `code 1001` result).
+ */
+export class McpTransportError extends McpError {
+  constructor(message: string) {
+    super(message)
+    this.name = "McpTransportError"
+  }
+}
+
+/**
  * True for HTTP statuses / error names that should never be retried.
  *  - `AuthError`, `ValidationError` — never retriable
  *  - `TimeoutError(timeoutMs === 0)` — outer AbortSignal fired; retrying
@@ -62,10 +77,13 @@ export class McpError extends Error {
  *  - `ApiError` / `McpError` 4xx (except 408/429) — client error, won't recover
  *  - 2xx/3xx wrapped errors — request technically succeeded; retrying won't help
  *  - JSON-RPC error codes (e.g. -32602 invalid params) — application errors
+ *  - `McpTransportError` — transient (empty/garbled response); retriable
  */
 export function isNonRetriable(error: unknown): boolean {
   if (error instanceof AuthError || error instanceof ValidationError) return true
   if (error instanceof TimeoutError && error.timeoutMs === 0) return true
+  // Transport hiccups (empty/unparseable body) are transient — retry.
+  if (error instanceof McpTransportError) return false
   if (error instanceof ApiError) {
     return isHttpStatusNonRetriable(error.status)
   }
