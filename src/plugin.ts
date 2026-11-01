@@ -29,7 +29,7 @@
  * publishable: `npm run build` emits `dist/plugin.js`.
  */
 
-import type { Plugin } from "@opencode-ai/plugin"
+import { tool, type Plugin, type ToolDefinition } from "@opencode-ai/plugin"
 
 import { loadPluginConfig, selectTools } from "./plugin-config.js"
 
@@ -84,3 +84,78 @@ export {
   ValidationError,
   McpError,
 } from "./errors.js"
+
+// ---------------------------------------------------------------------------
+// opencode 2.x promise-plugin setup
+//
+// opencode 2.x only loads a scanned file whose default export decodes as
+// `{ id, effect | setup }` (its Module schema); opencode 1.x accepts
+// `{ id, server }` (calls `server(input)`) or a bare function. The shims
+// (`~/.config/opencode/plugins/zai.ts` and the repo-local
+// `.opencode/plugins/zai.ts`) therefore default-export
+// `{ id: "zai", server: plugin, setup: v2Setup }` — 1.x calls `server` with
+// its PluginInput, 2.x calls `setup` with its plugin Context, and each
+// ignores the other key (both loaders tolerate the extra property).
+//
+// This setup re-registers the same v1 tool definitions through v2's tool
+// editor: the JSON Schema input is generated from each tool's zod `args`
+// shape (zod 4 native toJSONSchema), the execute context is bridged (v2 has
+// no per-tool directory, so the plugin location stands in for both
+// `directory` and `worktree`; there is no v1 `ask` bridge, so the vision
+// tools reject out-of-worktree local files with their built-in config hint
+// instead of prompting), and results are wrapped as v2 `content` (the v1
+// `title` field is display sugar and is dropped). The v1 plugin registers
+// no event hooks, so nothing else needs bridging.
+
+// Structural subset of opencode 2.x's promise-plugin Context
+// (@opencode-ai/plugin/promise) and ToolEditor — enough to register tools
+// without depending on the v2 package.
+interface V2PluginContext {
+  readonly location: { readonly directory: string }
+  readonly tool: {
+    readonly transform: (callback: (editor: V2ToolEditor) => void) => Promise<unknown>
+  }
+}
+
+interface V2ToolEditor {
+  add(definition: {
+    name: string
+    description: string
+    input: unknown
+    options: { codemode: false }
+    execute: (input: any, context: { signal: AbortSignal }) => Promise<{ content: unknown; metadata?: unknown }>
+  }): void
+}
+
+// v1 ToolResult is `string | { title?, output, metadata? }`; v2 wants
+// `{ content, metadata? }`.
+function toV2Result(result: unknown): { content: unknown; metadata?: unknown } {
+  if (typeof result === "string") return { content: result }
+  if (result && typeof result === "object" && "output" in result) {
+    const record = result as { output?: unknown; metadata?: unknown }
+    return { content: record.output, metadata: record.metadata }
+  }
+  return { content: result }
+}
+
+export const v2Setup = async (ctx: V2PluginContext) => {
+  const directory = ctx.location.directory
+  const hooks = await plugin({ directory, worktree: directory } as Parameters<Plugin>[0])
+  await ctx.tool.transform((editor) => {
+    for (const [name, definition] of Object.entries(hooks.tool ?? {})) {
+      editor.add({
+        name,
+        description: definition.description,
+        input: tool.schema.toJSONSchema(tool.schema.object(definition.args)),
+        options: { codemode: false },
+        execute: async (input, context) =>
+          toV2Result(
+            await definition.execute(
+              input,
+              { directory, worktree: directory, abort: context.signal } as Parameters<ToolDefinition["execute"]>[1],
+            ),
+          ),
+      })
+    }
+  })
+}

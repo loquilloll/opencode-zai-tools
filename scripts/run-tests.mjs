@@ -27,6 +27,7 @@ const FILES = [
   "test/repo.ts",
   "test/mcp.ts",
   "test/shim.ts",
+  "test/v2-setup.ts",
 ]
 
 const results = []
